@@ -9,12 +9,11 @@ google-genai
 pypdf
 python-docx
 reportlab
-streamlit-webrtc
-av
+streamlit-webrtc>=0.79.1
+av>=15.1.0
 opencv-python
 mediapipe
 faster-whisper
 SpeechRecognition
-PyAudio
 gTTS
 PyMuPDF
