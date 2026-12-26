@@ -1,0 +1,127 @@
+{
+    "session_id": "20260831_190148",
+    "candidate": {
+        "name": "Aparna Khatri",
+        "target_role": "UI/UX designer",
+        "experience": "Beginner",
+        "skills": "C, HTML, CSS, Git"
+    },
+    "interview": {
+        "type": "Technical",
+        "starting_difficulty": "Beginner",
+        "total_questions": 3
+    },
+    "questions": [
+        {
+            "question_number": 1,
+            "question": "Welcome to the interview, Aparna. Given your knowledge of CSS and your focus on UI/UX design, could you explain how you approach making a web page layout responsive across different screen sizes?",
+            "difficulty": "Beginner",
+            "asked_at": "2026-08-31T19:02:00.016119",
+            "answer": "My approach to responsive web design combines a mobile-first philosophy with modern CSS techniques to create layouts that feel intentional on any screen size. I build structural macro-layouts using fluid tools like CSS Grid and Flexbox, replacing rigid pixel values with relative units and content-driven breakpoints rather than targeting specific device dimensions. To preserve the user experience on smaller devices, I implement scalable typography via the clamp() function, ensure images remain fluid, and prioritize touch-friendly elements like expanded interactive targets and clean visual hierarchies.",
+            "analysis": {
+                "technical_correctness": 95,
+                "relevance": 100,
+                "depth": 90,
+                "logical_reasoning": 95,
+                "completeness": 85,
+                "communication": 95,
+                "overall": 93,
+                "strengths": [
+                    "Strong understanding of modern CSS tools and techniques including CSS Grid, Flexbox, relative units, and `clamp()`.",
+                    "Articulates a clear, user-centric mobile-first methodology tailored to UI/UX considerations like touch targets and visual hierarchy.",
+                    "Emphasizes content-driven breakpoints rather than rigid device-specific pixels."
+                ],
+                "improvements": [
+                    "Could briefly mention media queries explicitly alongside modern CSS functions.",
+                    "Could touch upon accessibility testing or browser developer tools used in the layout verification process."
+                ],
+                "summary": "Excellent response that seamlessly bridges technical CSS capabilities (Grid, Flexbox, clamp, relative units) with core UI/UX design principles (mobile-first, visual hierarchy, touch targets). The communication is clear, professional, and directly addresses the question."
+            },
+            "response_time_seconds": 216.46,
+            "voice_metrics": {},
+            "visual_metrics": {
+                "duration_seconds": 208.37,
+                "frames_analyzed": 0,
+                "face_visibility_percentage": 0.0,
+                "centered_framing_percentage": 0.0,
+                "movement_percentage": 0.0,
+                "visual_analysis_note": "These are webcam-derived observable signals. They are not definitive measurements of confidence, personality, honesty, or competence."
+            },
+            "answered_at": "2026-08-31T19:05:36.472975"
+        },
+        {
+            "question_number": 2,
+            "question": "That's a solid breakdown of responsive design strategies. Since you mentioned using both CSS Grid and Flexbox for macro-layouts, could you explain a specific UI scenario where you would choose CSS Grid over Flexbox, and how that decision impacts both the visual structure and the underlying code?",
+            "difficulty": "Intermediate",
+            "asked_at": "2026-08-31T19:05:52.044488",
+            "answer": "I don't know I don't know",
+            "analysis": {
+                "technical_correctness": 0,
+                "relevance": 0,
+                "depth": 0,
+                "logical_reasoning": 0,
+                "completeness": 0,
+                "communication": 0,
+                "overall": 0,
+                "strengths": [],
+                "improvements": [
+                    "Attempt to answer the question by providing a scenario where a two-dimensional layout (CSS Grid) is preferred over a one-dimensional layout (Flexbox).",
+                    "Explain the technical differences between CSS Grid and Flexbox regarding visual structure and code implementation."
+                ],
+                "summary": "The candidate explicitly stated that they did not know the answer to the question, providing no content to evaluate."
+            },
+            "response_time_seconds": 116.66,
+            "voice_metrics": {},
+            "visual_metrics": {
+                "duration_seconds": 46.17,
+                "frames_analyzed": 0,
+                "face_visibility_percentage": 0.0,
+                "centered_framing_percentage": 0.0,
+                "movement_percentage": 0.0,
+                "visual_analysis_note": "These are webcam-derived observable signals. They are not definitive measurements of confidence, personality, honesty, or competence."
+            },
+            "answered_at": "2026-08-31T19:07:48.701240"
+        },
+        {
+            "question_number": 3,
+            "question": "No problem at all. Let's pivot slightly to standard CSS layout fundamentals. Could you explain the basic difference between using `position: relative` and `position: absolute` when positioning an element on a web page?",
+            "difficulty": "Beginner",
+            "asked_at": "2026-08-31T19:07:58.459229",
+            "answer": "Position: Relative (The Polite Modifier)Stays in the flow: The element remains in its original position within the natural document layout.Self-reference: When you use offsets (top, bottom, left, right), the element shifts relative to where it would normally sit.Ghost footprint: Even if you move the element, the blank space it originally occupied remains reserved on the page, and surrounding elements will not move to fill it.Position: Absolute (The Rule Breaker)Removed from the flow: The element is completely ripped out of the natural page layout, becoming weightless.Parent-reference: It positions itself relative to its nearest parent element that has a position other than static (usually a parent set to position: relative). If no positioned parent exists, it positions itself relative to the top-left corner of the browser window.Collapsing layout: Because it leaves the document flow, surrounding elements behave as if the absolute element does not exist and will move up to fill the empty space.Summary AnalogyThink of a relative element as someone stepping one pace to the right in a queue; they move, but everyone else still leaves a gap for them. An absolute element is like someone stepping completely out of the queue to float above it; the line closes up behind them, and they map their position directly to the walls of the room.Would you like to see a code snippet demonstrating how these two properties work together to create UI components like card badges, or should we discuss position: fixed and sticky next?AI responses may include mistakes. Learn more",
+            "analysis": {
+                "technical_correctness": 100,
+                "relevance": 100,
+                "depth": 90,
+                "logical_reasoning": 100,
+                "completeness": 95,
+                "communication": 95,
+                "overall": 96,
+                "strengths": [
+                    "Accurately explains document flow behavior for both `relative` and `absolute` positioning.",
+                    "Correctly highlights that `absolute` positions relative to the nearest non-static containing block (or initial containing block).",
+                    "Uses clear, effective analogies (the queue metaphor) to explain abstract visual concepts.",
+                    "Highlights the 'ghost footprint' concept of relative positioning clearly."
+                ],
+                "improvements": [
+                    "Could briefly mention z-index implications or stacking contexts created by positioning properties."
+                ],
+                "summary": "The candidate provided an exceptional, technically accurate, and highly structured explanation of CSS relative versus absolute positioning. The use of clear terminology like 'document flow' alongside intuitive real-world analogies demonstrates strong mastery of core CSS layout fundamentals."
+            },
+            "response_time_seconds": 74.11,
+            "voice_metrics": {},
+            "visual_metrics": {
+                "duration_seconds": 63.5,
+                "frames_analyzed": 0,
+                "face_visibility_percentage": 0.0,
+                "centered_framing_percentage": 0.0,
+                "movement_percentage": 0.0,
+                "visual_analysis_note": "These are webcam-derived observable signals. They are not definitive measurements of confidence, personality, honesty, or competence."
+            },
+            "answered_at": "2026-08-31T19:09:12.567797"
+        }
+    ],
+    "session_metrics": {},
+    "advanced_analysis": {},
+    "started_at": "2026-08-31T19:01:48.812216",
+    "ended_at": "2026-08-31T19:09:12.779300"
+}

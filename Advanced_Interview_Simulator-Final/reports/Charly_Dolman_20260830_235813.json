@@ -1,0 +1,198 @@
+{
+    "report_version": "1.0",
+    "generated_at": "2026-08-30T23:58:13.948626",
+    "candidate": {
+        "name": "Charly Dolman",
+        "target_role": "PTE Teacher/educator",
+        "experience": "Beginner"
+    },
+    "resume": {
+        "file_name": "Personal-trainer-resume-example-3.pdf",
+        "summary": "",
+        "skills": [
+            "C"
+        ],
+        "projects": "",
+        "experience": "Personal Trainer, Blink Fitness, New York\nOctober 2023 — Present\nBlink Fitness is an inclusive fitness brand with state-of-the-art gyms in more than\n90 locations across the US. As the Personal Trainer, my core activities include:\n•Preparing comprehensive diet plans based on clients’ weight and health\ngoals.\n•Assisting with marketing efforts to retain existing clients.\n•Leading fitness groups of 10-20 clients three times per week.\n•Developing new fitness workshops. Increased new memberships by 32% by\nend of 2017.\n•Tracking client progress using specialized software to generate accurate\nreports.\nPersonal Trainer, Astor Place, New York\nApril 2022 — September 2024\nNYSC Flagship Astor Place is a high-end health club in New York. As the Personal\nTrainer, my core activities included:\n•Designing and implementing tailored fitness programs for upscale clients.\n•Training 70 clients per month where 85% reached their fitness goals within\nsix weeks.\n•Advising individual clients on health, nutrition, and lifestyle changes.\n•Providing clients with safe and effective exercises they can perform at\nhome.\n•Demonstrating exercises for all clients to ensure proper technique.\nPersonal Fitness Trainer, Crunch Fitness, New York\nFebruary 2021 — March 2022\nCrunch is a health club chain that leads the industry in fusing fitness and\nentertainment. As the Personal Trainer, my core activities included:\n•Designing one-on-one nutritional plans for clients. More than 87% achieved\ntheir weight loss goals.\n•Introducing new gym members to personal training packages and\nconducting tours of the health club.\n•Ensuring proper use and cleanliness of gym equipment.\n•Participating in PT Department meetings and promotional events.",
+        "education": "Bachelor's Degree in Kinesiology, Syracuse University\nJune 2018 — January 2021\nCertification in First Aid and CPR\nNovember 2022\nACE Certified Group Fitness Instructor\nMarch 2020\nACE Certified Personal Trainer\nJanuary 2019",
+        "certifications": "",
+        "raw_text": "Charly Dolman\nPersonal Trainer\n9 Wall St, New York, 10005, USA\n890-555-0401 · email@email.com\nMake this resume:, \nResume Templates:, \nBuild this resume:\nDate / Place of birth\n1989/20/03, New York\nNationality\nAmerican\nDriving license\nFull\nSkills\nKnowledge in Nutrition\nProficient at sales\nSelf-motivated\nOrganized\nEnergetic and upbeat\nEffective communicatorProfile\nHigh energy Personal Trainer with 8 years experience in personal and group \nfitness. Proven track record in motivating clients to safely achieve weight loss \ngoals through detailed and effective diet plans. Certified ACE Instructor with CPR \ntraining and a talent for developing fitness programs that exceed revenue targets \nand increase memberships. \nEmployment History\nPersonal Trainer, Blink Fitness, New York\nOctober 2023 — Present\nBlink Fitness is an inclusive fitness brand with state-of-the-art gyms in more than \n90 locations across the US. As the Personal Trainer, my core activities include:  \n•Preparing comprehensive diet plans based on clients’ weight and health \ngoals. \n•Assisting with marketing efforts to retain existing clients. \n•Leading fitness groups of 10-20 clients three times per week. \n•Developing new fitness workshops. Increased new memberships by 32% by \nend of 2017. \n•Tracking client progress using specialized software to generate accurate \nreports.  \nPersonal Trainer, Astor Place, New York\nApril 2022 — September 2024\nNYSC Flagship Astor Place is a high-end health club in New York. As the Personal \nTrainer, my core activities included:\n•Designing and implementing tailored fitness programs for upscale clients. \n•Training 70 clients per month where 85% reached their fitness goals within \nsix weeks. \n•Advising individual clients on health, nutrition, and lifestyle changes. \n•Providing clients with safe and effective exercises they can perform at \nhome. \n•Demonstrating exercises for all clients to ensure proper technique. \nPersonal Fitness Trainer, Crunch Fitness, New York\nFebruary 2021 — March 2022\nCrunch is a health club chain that leads the industry in fusing fitness and \nentertainment. As the Personal Trainer, my core activities included: \n•Designing one-on-one nutritional plans for clients. More than 87% achieved \ntheir weight loss goals. \n•Introducing new gym members to personal training packages and \nconducting tours of the health club. \n•Ensuring proper use and cleanliness of gym equipment. \n•Participating in PT Department meetings and promotional events. \nEducation\nBachelor's Degree in Kinesiology, Syracuse University\nJune 2018 — January 2021\nCertification in First Aid and CPR\nNovember 2022\nACE Certified Group Fitness Instructor\nMarch 2020\nACE Certified Personal Trainer\nJanuary 2019"
+    },
+    "interview": {
+        "type": "Behavioral",
+        "starting_difficulty": "Beginner",
+        "final_difficulty": "Beginner",
+        "total_questions": 3,
+        "questions_answered": 3,
+        "started_at": "2026-08-30T23:51:35.796055",
+        "ended_at": "2026-08-30T23:58:13.627751",
+        "duration_seconds": 397.83
+    },
+    "overall_performance": {
+        "average_score": 57.0,
+        "category_scores": {
+            "technical_correctness": 58.33,
+            "relevance": 61.67,
+            "depth": 53.33,
+            "logical_reasoning": 58.33,
+            "completeness": 55.0,
+            "communication": 56.67
+        },
+        "strongest_area": "relevance",
+        "weakest_area": "depth"
+    },
+    "response_timing": {
+        "average_response_time_seconds": 116.71,
+        "fastest_response_seconds": 106.49,
+        "slowest_response_seconds": 127.62,
+        "responses_measured": 3
+    },
+    "voice_analysis": {
+        "speech_to_text_answers": 0,
+        "typed_answers": 3,
+        "transcript_available": false,
+        "voice_metrics_available": false,
+        "note": "Voice answers are stored using the speech-to-text transcript. Additional acoustic voice metrics are included only when actually provided by the voice analyzer."
+    },
+    "visual_analysis": {
+        "available": true,
+        "metrics": {
+            "duration_seconds": 116.34,
+            "frames_analyzed": 0,
+            "face_visibility_percentage": 0.0,
+            "centered_framing_percentage": 0.0,
+            "movement_percentage": 0.0,
+            "visual_analysis_note": "These are webcam-derived observable signals. They are not definitive measurements of confidence, personality, honesty, or competence."
+        },
+        "note": "These are webcam-derived observable signals. They are not definitive measurements of confidence, personality, honesty, or competence."
+    },
+    "final_assessment": {
+        "recommendation": "Moderate performance. Additional preparation is recommended, particularly in the weaker evaluation areas.",
+        "strengths": [
+            "Text is formatted clearly with structured bullet points.",
+            "Demonstrates effective pedagogical techniques such as the 'teach-back method' and using analogies to simplify complex ideas.",
+            "Outlines clear strategies to verify understanding, such as asking open-ended questions rather than simple confirmation questions.",
+            "Structure of the core response breaks down the scenario into situation, strategy, and verification steps.",
+            "Accurately references PTE-specific elements such as AI scoring and Enabling Skills score reports.",
+            "Presents a logical, structured strategy balancing emotional support with practical pedagogical steps.",
+            "Recommends targeted micro-drills over overwhelming full mock tests to build confidence progressively."
+        ],
+        "areas_for_improvement": [
+            "Answer the specific question asked rather than providing generic professional goals.",
+            "Provide a concrete behavioral example of adapting teaching methods for a struggling client.",
+            "Address the context of the question regarding client learning styles and motivation.",
+            "Remove raw transcript artifacts, repeated prompts, and copy-pasted AI interface text ('AI Mode conversation', 'AI responses may include mistakes', etc.).",
+            "Tailor the example directly to language teaching or PTE exam strategies (e.g., explaining PTE essay templates or describe image strategies) to demonstrate role relevance.",
+            "Present the response as a direct spoken or written interview answer rather than an AI-generated meta-summary.",
+            "Could provide a concrete example of a specific module (e.g., how to fix a pronunciation or oral fluency bottleneck in Speaking).",
+            "Could expand slightly on how to follow up and track progress after initial diagnostic micro-drills."
+        ]
+    },
+    "question_history": [
+        {
+            "question_number": 1,
+            "question": "Welcome, Charly. Given your strong background as a Personal Trainer leading both individuals and groups, you've likely worked with clients who had very different learning styles and confidence levels. Can you share an example of a time when a client struggled to grasp a technique or stay motivated, and how you adapted your teaching approach to help them succeed?",
+            "answer": "Professional Goals\nSkill Enhancement and Certification: Gain advanced training in functional exercises, nutrition, and biomechanics.\nLeadership in Group Fitness: Improve motivational techniques, class programming, and workshops for overall well-being.\nClient Impact: Deliver personalized, evidence-based programs to boost fitness, retention, and satisfaction.\nCommunity Education: Promote healthy living, movement literacy, and preventive health awareness locally and online.",
+            "answer_source": "typed",
+            "response_time_seconds": 106.49,
+            "analysis": {
+                "technical_correctness": 20,
+                "relevance": 0,
+                "depth": 0,
+                "logical_reasoning": 10,
+                "completeness": 0,
+                "communication": 40,
+                "overall": 12,
+                "strengths": [
+                    "Text is formatted clearly with structured bullet points."
+                ],
+                "improvements": [
+                    "Answer the specific question asked rather than providing generic professional goals.",
+                    "Provide a concrete behavioral example of adapting teaching methods for a struggling client.",
+                    "Address the context of the question regarding client learning styles and motivation."
+                ],
+                "summary": "The candidate failed to answer the prompt entirely. Instead of providing a specific example of adapting a teaching style for a struggling client, the candidate listed a pre-prepared set of professional goals."
+            },
+            "voice_metrics": {},
+            "visual_metrics": {
+                "duration_seconds": 96.72,
+                "frames_analyzed": 0,
+                "face_visibility_percentage": 0.0,
+                "centered_framing_percentage": 0.0,
+                "movement_percentage": 0.0,
+                "visual_analysis_note": "These are webcam-derived observable signals. They are not definitive measurements of confidence, personality, honesty, or competence."
+            }
+        },
+        {
+            "question_number": 2,
+            "question": "Can you tell me about a specific time when you had to explain a complex technique or instruction to someone with no background knowledge, and how you made sure they understood it?",
+            "answer": "AI Mode conversation: an you tell me about a specific time when you had to explain a complex technique or instruction to someone with no background knowledge, and how you made sure they understood it?You said: an you tell me about a specific time when you had to explain a complex technique or instruction to someone with no background knowledge, and how you made sure they understood it?an you tell me about a specific time when you had to explain a complex technique or instruction to someone with no background knowledge, and how you made sure they understood it?Explaining a complex topic like compound interest to a beginner works best by using a simple, real-world analogy and checking for understanding at each step.The SituationA teenager with no finance background needed to learn how savings accounts grow over time. Financial terms like \"principal\" and \"annual percentage yield\" sounded confusing and boring.The Strategy for ClarityUse a Snowball Analogy: Compare money to a small snowball rolling down a snowy hill. It starts small, but as it rolls, it picks up more snow. Soon, it grows much bigger on its own.Avoid Jargon: Replace words like \"principal\" with \"starting money\" and \"interest\" with \"bonus cash.\"Draw a Simple Chart: Sketch a quick three-year timeline on paper. Show $100 turning into $110, and then show the next year earning interest on the new $110 total instead of just the original $100.Ensuring True UnderstandingThe Teach-Back Method: Ask the learner to explain the snowball idea back in their own words. This reveals any hidden confusion immediately.Ask Open Questions: Avoid asking \"Do you understand?\" because people usually just say yes. Instead, ask \"If you leave $50 in the bank for two years, where does the extra money in year two come from?\"Adjust and Simplify: Watch for blank stares or crossed arms. When those appear, stop, change the example, and make the next step even smaller.If you want, tell me:What specific topic or technique you need to explainWho your audience is (kids, coworkers, clients)I can help you build a custom analogy and step-by-step plan.AI responses may include mistakes. Learn moresummrizeCore Summary:To explain complex topics to beginners, replace jargon with simple real-world analogies (like a rolling snowball for compound interest) and verify their comprehension by asking them to explain the concept back to you in their own words.",
+            "answer_source": "typed",
+            "response_time_seconds": 127.62,
+            "analysis": {
+                "technical_correctness": 60,
+                "relevance": 85,
+                "depth": 75,
+                "logical_reasoning": 70,
+                "completeness": 75,
+                "communication": 40,
+                "overall": 67,
+                "strengths": [
+                    "Demonstrates effective pedagogical techniques such as the 'teach-back method' and using analogies to simplify complex ideas.",
+                    "Outlines clear strategies to verify understanding, such as asking open-ended questions rather than simple confirmation questions.",
+                    "Structure of the core response breaks down the scenario into situation, strategy, and verification steps."
+                ],
+                "improvements": [
+                    "Remove raw transcript artifacts, repeated prompts, and copy-pasted AI interface text ('AI Mode conversation', 'AI responses may include mistakes', etc.).",
+                    "Tailor the example directly to language teaching or PTE exam strategies (e.g., explaining PTE essay templates or describe image strategies) to demonstrate role relevance.",
+                    "Present the response as a direct spoken or written interview answer rather than an AI-generated meta-summary."
+                ],
+                "summary": "The response outlines solid teaching strategies (analogies, eliminating jargon, teach-back method) for explaining complex concepts to beginners. However, the score is significantly reduced by communication issues, as the text contains raw copy-pasted prompt noise and AI interface text."
+            },
+            "voice_metrics": {},
+            "visual_metrics": {
+                "duration_seconds": 119.5,
+                "frames_analyzed": 0,
+                "face_visibility_percentage": 0.0,
+                "centered_framing_percentage": 0.0,
+                "movement_percentage": 0.0,
+                "visual_analysis_note": "These are webcam-derived observable signals. They are not definitive measurements of confidence, personality, honesty, or competence."
+            }
+        },
+        {
+            "question_number": 3,
+            "question": "As a PTE teacher, you will likely work with students who feel frustrated after failing to reach their target score in a specific module, like Speaking or Writing. How would you approach a student who is demoralized by repeated set-backs to help them regain confidence and identify where they need to improve?",
+            "answer": "To help a demoralized PTE student, use this quick approach:Validate: Acknowledge their frustration to lower anxiety and rebuild confidence.Explain the AI: Remind them they are fighting an algorithm, not their intelligence.Diagnose Data: Review their Enabling Skills to find the exact bottleneck.Small Drills: Replace full mock tests with tiny, high-success daily exercises to build momentum.",
+            "answer_source": "typed",
+            "response_time_seconds": 116.02,
+            "analysis": {
+                "technical_correctness": 95,
+                "relevance": 100,
+                "depth": 85,
+                "logical_reasoning": 95,
+                "completeness": 90,
+                "communication": 90,
+                "overall": 92,
+                "strengths": [
+                    "Accurately references PTE-specific elements such as AI scoring and Enabling Skills score reports.",
+                    "Presents a logical, structured strategy balancing emotional support with practical pedagogical steps.",
+                    "Recommends targeted micro-drills over overwhelming full mock tests to build confidence progressively."
+                ],
+                "improvements": [
+                    "Could provide a concrete example of a specific module (e.g., how to fix a pronunciation or oral fluency bottleneck in Speaking).",
+                    "Could expand slightly on how to follow up and track progress after initial diagnostic micro-drills."
+                ],
+                "summary": "The candidate provides an excellent, highly structured response tailored specifically to the PTE exam context. They demonstrate a strong understanding of both student psychology and technical PTE diagnostic tools."
+            },
+            "voice_metrics": {},
+            "visual_metrics": {
+                "duration_seconds": 106.28,
+                "frames_analyzed": 0,
+                "face_visibility_percentage": 0.0,
+                "centered_framing_percentage": 0.0,
+                "movement_percentage": 0.0,
+                "visual_analysis_note": "These are webcam-derived observable signals. They are not definitive measurements of confidence, personality, honesty, or competence."
+            }
+        }
+    ]
+}

@@ -1,0 +1,194 @@
+{
+    "report_version": "1.0",
+    "generated_at": "2026-08-31T19:09:12.776037",
+    "candidate": {
+        "name": "Aparna Khatri",
+        "target_role": "UI/UX designer",
+        "experience": "Beginner"
+    },
+    "resume": {
+        "file_name": "Social-Creative-Resume-Template-Rainbow.pdf",
+        "summary": "",
+        "skills": [
+            "C",
+            "HTML",
+            "CSS",
+            "Git"
+        ],
+        "projects": "",
+        "experience": "",
+        "education": "",
+        "certifications": "",
+        "raw_text": "Aparna Khatri \nSen ior Graph ic Design Specialist \n \n Abou t \n \nSenior Graphic Design Specialist with 6+ years of experience \nmanaging design processes, from conceptualization to delivery. \nSkilled with Adobe Creative Suite ( Illustrator, Photoshop, \nInDesign ), Microsoft Office, and web design applications \n(Dreamweaver, HTML ). Able to stretch the boundaries of web \ndesign and digital storytelling to help my client’s brands stand \nout and grow. \n \n Pr ofe ssion a l Expe r i e n ce \n \nMay 2019 Senior Graphic Design Specialist \nPresent Experion, New York, NY \n \n Design 80% \n \nConcept development 70% \n \nPresent & edit 90% \n \nMeet with clients 100% \n \n \nAug 2017 Graphic Design Specialist \nApr 2019 Stepping Stone Advertising , New York, NY \n \n Research 80% \n \nConcept development 70% \n \nCollaborate 90% \n \nDesign 100% \n \n \nJun 2015 Junior Graphic Designer \nMay 2019 Redfin Technologies , New Rochelle , NY \n \n Design 80% \n \nConcept development 70% \n \nPresent & edit 90% \n \nMeet with clients 100% \n \n \n C on ta ct \n \nPhone number: (212) 256 -1414 \n \nAddress: 47 W 13th St, New York, NY 10011 \n \nEmail: aparna.khatri@gmail.com \n \nWebsite: aparnakhatridesign.com \n \n \n \nEdu ca t ion \n \nMay 2019 Bachelor of Fine Arts in Graphic Design \n Rochester Institute of technology, Rochester NY \n \n \n \nSoft Skil ls \n \n \n \n \n \n Te ch n ica l Sk ills \n \n \n \nLr Ps Ai Xd Ae Figma HTML CSS Blender Sketchbook \nCollaboration \nBranding \nConceptualization \nTime \nmanagement \n\n \n \nDear Job Seeker, \n \nOur 2021 resume template is perfect for highlighting your relevant \nqualifications for any job. \n \nA two -column resume format lets you emphasize your skills and additional \ninformation alongside your work experience. That feature makes the 2021 \ntemplate ideal for: \n· Recent Graduates \n· College Students \n· Anyone applying to a technical job \n· People Changing Careers \n \nIf you’re still struggling to write your resume, here are some free resources to \nhelp you put together a resume that shows employers you’re the right pe rson for \nthe job: \n· Free Resume Builder \n· How to Write a Resume \n· Resume Samples by Industry \n \nOnce you have a great resume, pair it with a convincing cover letter using our \nmatching 2021 cover letter template . Here are a few resources to help you write a \ncover letter that gives your application the boost it needs to land you an \ninterview: \n· Cover Letter Builder \n· How to Write a Cover Letter \n· Cover Letter Examples by Industry \n \n \n \nBest regards,"
+    },
+    "interview": {
+        "type": "Technical",
+        "starting_difficulty": "Beginner",
+        "final_difficulty": "Beginner",
+        "total_questions": 3,
+        "questions_answered": 3,
+        "started_at": "2026-08-31T19:01:48.812216",
+        "ended_at": "2026-08-31T19:09:12.567797",
+        "duration_seconds": 443.76
+    },
+    "overall_performance": {
+        "average_score": 63.0,
+        "category_scores": {
+            "technical_correctness": 65.0,
+            "relevance": 66.67,
+            "depth": 60.0,
+            "logical_reasoning": 65.0,
+            "completeness": 60.0,
+            "communication": 63.33
+        },
+        "strongest_area": "relevance",
+        "weakest_area": "depth"
+    },
+    "response_timing": {
+        "average_response_time_seconds": 135.74,
+        "fastest_response_seconds": 74.11,
+        "slowest_response_seconds": 216.46,
+        "responses_measured": 3
+    },
+    "voice_analysis": {
+        "speech_to_text_answers": 1,
+        "typed_answers": 2,
+        "transcript_available": true,
+        "voice_metrics_available": false,
+        "note": "Voice answers are stored using the speech-to-text transcript. Additional acoustic voice metrics are included only when actually provided by the voice analyzer."
+    },
+    "visual_analysis": {
+        "available": true,
+        "metrics": {
+            "duration_seconds": 74.32,
+            "frames_analyzed": 0,
+            "face_visibility_percentage": 0.0,
+            "centered_framing_percentage": 0.0,
+            "movement_percentage": 0.0,
+            "visual_analysis_note": "These are webcam-derived observable signals. They are not definitive measurements of confidence, personality, honesty, or competence."
+        },
+        "note": "These are webcam-derived observable signals. They are not definitive measurements of confidence, personality, honesty, or competence."
+    },
+    "final_assessment": {
+        "recommendation": "Moderate performance. Additional preparation is recommended, particularly in the weaker evaluation areas.",
+        "strengths": [
+            "Strong understanding of modern CSS tools and techniques including CSS Grid, Flexbox, relative units, and `clamp()`.",
+            "Articulates a clear, user-centric mobile-first methodology tailored to UI/UX considerations like touch targets and visual hierarchy.",
+            "Emphasizes content-driven breakpoints rather than rigid device-specific pixels.",
+            "Accurately explains document flow behavior for both `relative` and `absolute` positioning.",
+            "Correctly highlights that `absolute` positions relative to the nearest non-static containing block (or initial containing block).",
+            "Uses clear, effective analogies (the queue metaphor) to explain abstract visual concepts.",
+            "Highlights the 'ghost footprint' concept of relative positioning clearly."
+        ],
+        "areas_for_improvement": [
+            "Could briefly mention media queries explicitly alongside modern CSS functions.",
+            "Could touch upon accessibility testing or browser developer tools used in the layout verification process.",
+            "Attempt to answer the question by providing a scenario where a two-dimensional layout (CSS Grid) is preferred over a one-dimensional layout (Flexbox).",
+            "Explain the technical differences between CSS Grid and Flexbox regarding visual structure and code implementation.",
+            "Could briefly mention z-index implications or stacking contexts created by positioning properties."
+        ]
+    },
+    "question_history": [
+        {
+            "question_number": 1,
+            "question": "Welcome to the interview, Aparna. Given your knowledge of CSS and your focus on UI/UX design, could you explain how you approach making a web page layout responsive across different screen sizes?",
+            "answer": "My approach to responsive web design combines a mobile-first philosophy with modern CSS techniques to create layouts that feel intentional on any screen size. I build structural macro-layouts using fluid tools like CSS Grid and Flexbox, replacing rigid pixel values with relative units and content-driven breakpoints rather than targeting specific device dimensions. To preserve the user experience on smaller devices, I implement scalable typography via the clamp() function, ensure images remain fluid, and prioritize touch-friendly elements like expanded interactive targets and clean visual hierarchies.",
+            "answer_source": "typed",
+            "response_time_seconds": 216.46,
+            "analysis": {
+                "technical_correctness": 95,
+                "relevance": 100,
+                "depth": 90,
+                "logical_reasoning": 95,
+                "completeness": 85,
+                "communication": 95,
+                "overall": 93,
+                "strengths": [
+                    "Strong understanding of modern CSS tools and techniques including CSS Grid, Flexbox, relative units, and `clamp()`.",
+                    "Articulates a clear, user-centric mobile-first methodology tailored to UI/UX considerations like touch targets and visual hierarchy.",
+                    "Emphasizes content-driven breakpoints rather than rigid device-specific pixels."
+                ],
+                "improvements": [
+                    "Could briefly mention media queries explicitly alongside modern CSS functions.",
+                    "Could touch upon accessibility testing or browser developer tools used in the layout verification process."
+                ],
+                "summary": "Excellent response that seamlessly bridges technical CSS capabilities (Grid, Flexbox, clamp, relative units) with core UI/UX design principles (mobile-first, visual hierarchy, touch targets). The communication is clear, professional, and directly addresses the question."
+            },
+            "voice_metrics": {},
+            "visual_metrics": {
+                "duration_seconds": 208.37,
+                "frames_analyzed": 0,
+                "face_visibility_percentage": 0.0,
+                "centered_framing_percentage": 0.0,
+                "movement_percentage": 0.0,
+                "visual_analysis_note": "These are webcam-derived observable signals. They are not definitive measurements of confidence, personality, honesty, or competence."
+            }
+        },
+        {
+            "question_number": 2,
+            "question": "That's a solid breakdown of responsive design strategies. Since you mentioned using both CSS Grid and Flexbox for macro-layouts, could you explain a specific UI scenario where you would choose CSS Grid over Flexbox, and how that decision impacts both the visual structure and the underlying code?",
+            "answer": "I don't know I don't know",
+            "answer_source": "speech_to_text",
+            "response_time_seconds": 116.66,
+            "analysis": {
+                "technical_correctness": 0,
+                "relevance": 0,
+                "depth": 0,
+                "logical_reasoning": 0,
+                "completeness": 0,
+                "communication": 0,
+                "overall": 0,
+                "strengths": [],
+                "improvements": [
+                    "Attempt to answer the question by providing a scenario where a two-dimensional layout (CSS Grid) is preferred over a one-dimensional layout (Flexbox).",
+                    "Explain the technical differences between CSS Grid and Flexbox regarding visual structure and code implementation."
+                ],
+                "summary": "The candidate explicitly stated that they did not know the answer to the question, providing no content to evaluate."
+            },
+            "voice_metrics": {},
+            "visual_metrics": {
+                "duration_seconds": 46.17,
+                "frames_analyzed": 0,
+                "face_visibility_percentage": 0.0,
+                "centered_framing_percentage": 0.0,
+                "movement_percentage": 0.0,
+                "visual_analysis_note": "These are webcam-derived observable signals. They are not definitive measurements of confidence, personality, honesty, or competence."
+            }
+        },
+        {
+            "question_number": 3,
+            "question": "No problem at all. Let's pivot slightly to standard CSS layout fundamentals. Could you explain the basic difference between using `position: relative` and `position: absolute` when positioning an element on a web page?",
+            "answer": "Position: Relative (The Polite Modifier)Stays in the flow: The element remains in its original position within the natural document layout.Self-reference: When you use offsets (top, bottom, left, right), the element shifts relative to where it would normally sit.Ghost footprint: Even if you move the element, the blank space it originally occupied remains reserved on the page, and surrounding elements will not move to fill it.Position: Absolute (The Rule Breaker)Removed from the flow: The element is completely ripped out of the natural page layout, becoming weightless.Parent-reference: It positions itself relative to its nearest parent element that has a position other than static (usually a parent set to position: relative). If no positioned parent exists, it positions itself relative to the top-left corner of the browser window.Collapsing layout: Because it leaves the document flow, surrounding elements behave as if the absolute element does not exist and will move up to fill the empty space.Summary AnalogyThink of a relative element as someone stepping one pace to the right in a queue; they move, but everyone else still leaves a gap for them. An absolute element is like someone stepping completely out of the queue to float above it; the line closes up behind them, and they map their position directly to the walls of the room.Would you like to see a code snippet demonstrating how these two properties work together to create UI components like card badges, or should we discuss position: fixed and sticky next?AI responses may include mistakes. Learn more",
+            "answer_source": "typed",
+            "response_time_seconds": 74.11,
+            "analysis": {
+                "technical_correctness": 100,
+                "relevance": 100,
+                "depth": 90,
+                "logical_reasoning": 100,
+                "completeness": 95,
+                "communication": 95,
+                "overall": 96,
+                "strengths": [
+                    "Accurately explains document flow behavior for both `relative` and `absolute` positioning.",
+                    "Correctly highlights that `absolute` positions relative to the nearest non-static containing block (or initial containing block).",
+                    "Uses clear, effective analogies (the queue metaphor) to explain abstract visual concepts.",
+                    "Highlights the 'ghost footprint' concept of relative positioning clearly."
+                ],
+                "improvements": [
+                    "Could briefly mention z-index implications or stacking contexts created by positioning properties."
+                ],
+                "summary": "The candidate provided an exceptional, technically accurate, and highly structured explanation of CSS relative versus absolute positioning. The use of clear terminology like 'document flow' alongside intuitive real-world analogies demonstrates strong mastery of core CSS layout fundamentals."
+            },
+            "voice_metrics": {},
+            "visual_metrics": {
+                "duration_seconds": 63.5,
+                "frames_analyzed": 0,
+                "face_visibility_percentage": 0.0,
+                "centered_framing_percentage": 0.0,
+                "movement_percentage": 0.0,
+                "visual_analysis_note": "These are webcam-derived observable signals. They are not definitive measurements of confidence, personality, honesty, or competence."
+            }
+        }
+    ]
+}

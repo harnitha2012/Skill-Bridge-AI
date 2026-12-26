@@ -1,0 +1,131 @@
+{
+    "session_id": "20260830_235135",
+    "candidate": {
+        "name": "Charly Dolman",
+        "target_role": "PTE Teacher/educator",
+        "experience": "Beginner",
+        "skills": "C"
+    },
+    "interview": {
+        "type": "Behavioral",
+        "starting_difficulty": "Beginner",
+        "total_questions": 3
+    },
+    "questions": [
+        {
+            "question_number": 1,
+            "question": "Welcome, Charly. Given your strong background as a Personal Trainer leading both individuals and groups, you've likely worked with clients who had very different learning styles and confidence levels. Can you share an example of a time when a client struggled to grasp a technique or stay motivated, and how you adapted your teaching approach to help them succeed?",
+            "difficulty": "Beginner",
+            "asked_at": "2026-08-30T23:51:44.677416",
+            "answer": "Professional Goals\nSkill Enhancement and Certification: Gain advanced training in functional exercises, nutrition, and biomechanics.\nLeadership in Group Fitness: Improve motivational techniques, class programming, and workshops for overall well-being.\nClient Impact: Deliver personalized, evidence-based programs to boost fitness, retention, and satisfaction.\nCommunity Education: Promote healthy living, movement literacy, and preventive health awareness locally and online.",
+            "analysis": {
+                "technical_correctness": 20,
+                "relevance": 0,
+                "depth": 0,
+                "logical_reasoning": 10,
+                "completeness": 0,
+                "communication": 40,
+                "overall": 12,
+                "strengths": [
+                    "Text is formatted clearly with structured bullet points."
+                ],
+                "improvements": [
+                    "Answer the specific question asked rather than providing generic professional goals.",
+                    "Provide a concrete behavioral example of adapting teaching methods for a struggling client.",
+                    "Address the context of the question regarding client learning styles and motivation."
+                ],
+                "summary": "The candidate failed to answer the prompt entirely. Instead of providing a specific example of adapting a teaching style for a struggling client, the candidate listed a pre-prepared set of professional goals."
+            },
+            "response_time_seconds": 106.49,
+            "voice_metrics": {},
+            "visual_metrics": {
+                "duration_seconds": 96.72,
+                "frames_analyzed": 0,
+                "face_visibility_percentage": 0.0,
+                "centered_framing_percentage": 0.0,
+                "movement_percentage": 0.0,
+                "visual_analysis_note": "These are webcam-derived observable signals. They are not definitive measurements of confidence, personality, honesty, or competence."
+            },
+            "answered_at": "2026-08-30T23:53:31.167450"
+        },
+        {
+            "question_number": 2,
+            "question": "Can you tell me about a specific time when you had to explain a complex technique or instruction to someone with no background knowledge, and how you made sure they understood it?",
+            "difficulty": "Beginner",
+            "asked_at": "2026-08-30T23:53:36.329294",
+            "answer": "AI Mode conversation: an you tell me about a specific time when you had to explain a complex technique or instruction to someone with no background knowledge, and how you made sure they understood it?You said: an you tell me about a specific time when you had to explain a complex technique or instruction to someone with no background knowledge, and how you made sure they understood it?an you tell me about a specific time when you had to explain a complex technique or instruction to someone with no background knowledge, and how you made sure they understood it?Explaining a complex topic like compound interest to a beginner works best by using a simple, real-world analogy and checking for understanding at each step.The SituationA teenager with no finance background needed to learn how savings accounts grow over time. Financial terms like \"principal\" and \"annual percentage yield\" sounded confusing and boring.The Strategy for ClarityUse a Snowball Analogy: Compare money to a small snowball rolling down a snowy hill. It starts small, but as it rolls, it picks up more snow. Soon, it grows much bigger on its own.Avoid Jargon: Replace words like \"principal\" with \"starting money\" and \"interest\" with \"bonus cash.\"Draw a Simple Chart: Sketch a quick three-year timeline on paper. Show $100 turning into $110, and then show the next year earning interest on the new $110 total instead of just the original $100.Ensuring True UnderstandingThe Teach-Back Method: Ask the learner to explain the snowball idea back in their own words. This reveals any hidden confusion immediately.Ask Open Questions: Avoid asking \"Do you understand?\" because people usually just say yes. Instead, ask \"If you leave $50 in the bank for two years, where does the extra money in year two come from?\"Adjust and Simplify: Watch for blank stares or crossed arms. When those appear, stop, change the example, and make the next step even smaller.If you want, tell me:What specific topic or technique you need to explainWho your audience is (kids, coworkers, clients)I can help you build a custom analogy and step-by-step plan.AI responses may include mistakes. Learn moresummrizeCore Summary:To explain complex topics to beginners, replace jargon with simple real-world analogies (like a rolling snowball for compound interest) and verify their comprehension by asking them to explain the concept back to you in their own words.",
+            "analysis": {
+                "technical_correctness": 60,
+                "relevance": 85,
+                "depth": 75,
+                "logical_reasoning": 70,
+                "completeness": 75,
+                "communication": 40,
+                "overall": 67,
+                "strengths": [
+                    "Demonstrates effective pedagogical techniques such as the 'teach-back method' and using analogies to simplify complex ideas.",
+                    "Outlines clear strategies to verify understanding, such as asking open-ended questions rather than simple confirmation questions.",
+                    "Structure of the core response breaks down the scenario into situation, strategy, and verification steps."
+                ],
+                "improvements": [
+                    "Remove raw transcript artifacts, repeated prompts, and copy-pasted AI interface text ('AI Mode conversation', 'AI responses may include mistakes', etc.).",
+                    "Tailor the example directly to language teaching or PTE exam strategies (e.g., explaining PTE essay templates or describe image strategies) to demonstrate role relevance.",
+                    "Present the response as a direct spoken or written interview answer rather than an AI-generated meta-summary."
+                ],
+                "summary": "The response outlines solid teaching strategies (analogies, eliminating jargon, teach-back method) for explaining complex concepts to beginners. However, the score is significantly reduced by communication issues, as the text contains raw copy-pasted prompt noise and AI interface text."
+            },
+            "response_time_seconds": 127.62,
+            "voice_metrics": {},
+            "visual_metrics": {
+                "duration_seconds": 119.5,
+                "frames_analyzed": 0,
+                "face_visibility_percentage": 0.0,
+                "centered_framing_percentage": 0.0,
+                "movement_percentage": 0.0,
+                "visual_analysis_note": "These are webcam-derived observable signals. They are not definitive measurements of confidence, personality, honesty, or competence."
+            },
+            "answered_at": "2026-08-30T23:55:43.951824"
+        },
+        {
+            "question_number": 3,
+            "question": "As a PTE teacher, you will likely work with students who feel frustrated after failing to reach their target score in a specific module, like Speaking or Writing. How would you approach a student who is demoralized by repeated set-backs to help them regain confidence and identify where they need to improve?",
+            "difficulty": "Beginner",
+            "asked_at": "2026-08-30T23:56:17.608508",
+            "answer": "To help a demoralized PTE student, use this quick approach:Validate: Acknowledge their frustration to lower anxiety and rebuild confidence.Explain the AI: Remind them they are fighting an algorithm, not their intelligence.Diagnose Data: Review their Enabling Skills to find the exact bottleneck.Small Drills: Replace full mock tests with tiny, high-success daily exercises to build momentum.",
+            "analysis": {
+                "technical_correctness": 95,
+                "relevance": 100,
+                "depth": 85,
+                "logical_reasoning": 95,
+                "completeness": 90,
+                "communication": 90,
+                "overall": 92,
+                "strengths": [
+                    "Accurately references PTE-specific elements such as AI scoring and Enabling Skills score reports.",
+                    "Presents a logical, structured strategy balancing emotional support with practical pedagogical steps.",
+                    "Recommends targeted micro-drills over overwhelming full mock tests to build confidence progressively."
+                ],
+                "improvements": [
+                    "Could provide a concrete example of a specific module (e.g., how to fix a pronunciation or oral fluency bottleneck in Speaking).",
+                    "Could expand slightly on how to follow up and track progress after initial diagnostic micro-drills."
+                ],
+                "summary": "The candidate provides an excellent, highly structured response tailored specifically to the PTE exam context. They demonstrate a strong understanding of both student psychology and technical PTE diagnostic tools."
+            },
+            "response_time_seconds": 116.02,
+            "voice_metrics": {},
+            "visual_metrics": {
+                "duration_seconds": 106.28,
+                "frames_analyzed": 0,
+                "face_visibility_percentage": 0.0,
+                "centered_framing_percentage": 0.0,
+                "movement_percentage": 0.0,
+                "visual_analysis_note": "These are webcam-derived observable signals. They are not definitive measurements of confidence, personality, honesty, or competence."
+            },
+            "answered_at": "2026-08-30T23:58:13.627751"
+        }
+    ],
+    "session_metrics": {},
+    "advanced_analysis": {},
+    "started_at": "2026-08-30T23:51:35.796055",
+    "ended_at": "2026-08-30T23:58:13.958620"
+}

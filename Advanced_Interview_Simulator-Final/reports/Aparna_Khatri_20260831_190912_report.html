@@ -1,0 +1,1299 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>
+    AI Interview Report -
+    Aparna Khatri
+</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    background: #f4f6f9;
+    color: #172033;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+}
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        #172033,
+        #293b63
+    );
+
+    color: white;
+    border-radius: 20px;
+    padding: 38px;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+}
+
+.hero p {
+    margin: 5px 0;
+    opacity: .9;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.badge {
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.12);
+    font-size: 13px;
+}
+
+.section {
+    background: white;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 22px;
+    box-shadow:
+        0 4px 18px rgba(20,30,50,.06);
+}
+
+.section-title {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.performance-top {
+    display: grid;
+    grid-template-columns:
+        1.2fr 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.big-score {
+    background: #f4f6f9;
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+}
+
+.big-score .label {
+    font-size: 14px;
+    color: #6d778b;
+}
+
+.big-score .value {
+    font-size: 48px;
+    font-weight: 800;
+    margin: 8px 0;
+}
+
+.big-score .max {
+    color: #7d8799;
+}
+
+.highlight {
+    border-radius: 16px;
+    padding: 22px;
+    background: #f4f6f9;
+}
+
+.highlight-label {
+    color: #707b8d;
+    font-size: 13px;
+}
+
+.highlight-value {
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.score-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, 1fr);
+    gap: 14px;
+}
+
+.score-card {
+    background: #f7f8fa;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.score-label {
+    font-size: 13px;
+    color: #6c7688;
+}
+
+.score-value {
+    font-size: 27px;
+    font-weight: 800;
+    margin-top: 5px;
+}
+
+.score-max {
+    font-size: 12px;
+    color: #929aaa;
+}
+
+.excellent {
+    color: #157347;
+}
+
+.good {
+    color: #2463a8;
+}
+
+.average {
+    color: #996c00;
+}
+
+.needs-work {
+    color: #b42318;
+}
+
+.resume-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, 1fr);
+    gap: 22px;
+}
+
+.resume-grid > div {
+    background: #f7f8fa;
+    padding: 18px;
+    border-radius: 14px;
+}
+
+.resume-grid h3 {
+    margin-top: 0;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.tag {
+    background: #e9edf5;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.question-card {
+    border: 1px solid #e3e7ed;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+}
+
+.question-number {
+    font-weight: 700;
+}
+
+.answer-source {
+    margin-left: 10px;
+    font-size: 12px;
+    color: #667085;
+}
+
+.question-score {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.answer-box {
+    background: #f7f8fa;
+    border-radius: 12px;
+    padding: 17px;
+    margin: 15px 0;
+}
+
+.small-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #6b7280;
+    text-transform: uppercase;
+}
+
+.question-meta {
+    color: #667085;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.analysis-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, 1fr);
+    gap: 8px;
+}
+
+.mini-score {
+    display: flex;
+    justify-content: space-between;
+    background: #f7f8fa;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.feedback {
+    margin-top: 15px;
+    padding: 14px 17px;
+    border-radius: 10px;
+}
+
+.feedback ul {
+    margin-bottom: 0;
+}
+
+.strengths {
+    background: #eef8f2;
+}
+
+.improvements {
+    background: #fff5ed;
+}
+
+.visual-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #e6e8ec;
+    font-size: 13px;
+}
+
+.visual-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, 1fr);
+    gap: 15px;
+}
+
+.visual-card {
+    background: #f7f8fa;
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+}
+
+.visual-card span {
+    display: block;
+    color: #667085;
+    font-size: 13px;
+}
+
+.visual-card strong {
+    display: block;
+    font-size: 29px;
+    margin-top: 5px;
+}
+
+.disclaimer {
+    color: #667085;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+.unavailable {
+    padding: 18px;
+    background: #f7f8fa;
+    border-radius: 12px;
+    color: #667085;
+}
+
+.assessment {
+    background: #f7f8fa;
+    border-radius: 14px;
+    padding: 20px;
+    font-size: 16px;
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns:
+        repeat(2, 1fr);
+    gap: 18px;
+}
+
+.info-card {
+    background: #f7f8fa;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.info-card strong {
+    display: block;
+    font-size: 24px;
+    margin-top: 5px;
+}
+
+.muted {
+    color: #7b8494;
+}
+
+.footer {
+    text-align: center;
+    color: #7b8494;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+@media(max-width: 750px) {
+
+    .performance-top,
+    .score-grid,
+    .resume-grid,
+    .visual-grid,
+    .two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .analysis-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="hero">
+
+        <h1>
+            Advanced AI Interview Simulator
+        </h1>
+
+        <p>
+            Final Interview Performance Report
+        </p>
+
+        <div class="hero-meta">
+
+            <span class="badge">
+                Candidate:
+                Aparna Khatri
+            </span>
+
+            <span class="badge">
+                Role:
+                UI/UX designer
+            </span>
+
+            <span class="badge">
+                Type:
+                Technical
+            </span>
+
+            <span class="badge">
+                Questions:
+                3
+                /
+                3
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- PERFORMANCE -->
+
+    <section class="section">
+
+        <div class="section-title">
+            <span>📊</span>
+            Overall Performance
+        </div>
+
+        <div class="performance-top">
+
+            <div class="big-score">
+
+                <div class="label">
+                    Average Interview Score
+                </div>
+
+                <div class="value">
+                    63.0
+                </div>
+
+                <div class="max">
+                    out of 100
+                </div>
+
+            </div>
+
+            <div class="highlight">
+
+                <div class="highlight-label">
+                    Strongest Area
+                </div>
+
+                <div class="highlight-value">
+                    relevance
+                </div>
+
+            </div>
+
+            <div class="highlight">
+
+                <div class="highlight-label">
+                    Area to Improve
+                </div>
+
+                <div class="highlight-value">
+                    depth
+                </div>
+
+            </div>
+
+        </div>
+
+        <h3>
+            Evaluation Categories
+        </h3>
+
+        <div class="score-grid">
+
+            
+        <div class="score-card">
+            <div class="score-label">
+                Technical Correctness
+            </div>
+
+            <div class="score-value average">
+                65.0
+            </div>
+
+            <div class="score-max">
+                / 100
+            </div>
+        </div>
+        
+        <div class="score-card">
+            <div class="score-label">
+                Relevance
+            </div>
+
+            <div class="score-value average">
+                66.67
+            </div>
+
+            <div class="score-max">
+                / 100
+            </div>
+        </div>
+        
+        <div class="score-card">
+            <div class="score-label">
+                Depth
+            </div>
+
+            <div class="score-value average">
+                60.0
+            </div>
+
+            <div class="score-max">
+                / 100
+            </div>
+        </div>
+        
+        <div class="score-card">
+            <div class="score-label">
+                Logical Reasoning
+            </div>
+
+            <div class="score-value average">
+                65.0
+            </div>
+
+            <div class="score-max">
+                / 100
+            </div>
+        </div>
+        
+        <div class="score-card">
+            <div class="score-label">
+                Completeness
+            </div>
+
+            <div class="score-value average">
+                60.0
+            </div>
+
+            <div class="score-max">
+                / 100
+            </div>
+        </div>
+        
+        <div class="score-card">
+            <div class="score-label">
+                Communication
+            </div>
+
+            <div class="score-value average">
+                63.33
+            </div>
+
+            <div class="score-max">
+                / 100
+            </div>
+        </div>
+        
+
+        </div>
+
+    </section>
+
+    <!-- INTERVIEW DETAILS -->
+
+    <section class="section">
+
+        <div class="section-title">
+            <span>🎯</span>
+            Interview Details
+        </div>
+
+        <div class="two-column">
+
+            <div class="info-card">
+                Interview Type
+                <strong>
+                    Technical
+                </strong>
+            </div>
+
+            <div class="info-card">
+                Difficulty
+                <strong>
+                    Beginner
+                    →
+                    Beginner
+                </strong>
+            </div>
+
+            <div class="info-card">
+                Interview Duration
+                <strong>
+                    7 min 23 sec
+                </strong>
+            </div>
+
+            <div class="info-card">
+                Average Response Time
+                <strong>
+                    2 min 15 sec
+                </strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RESUME -->
+
+    
+        <section class="section">
+
+            <div class="section-title">
+                <span>📄</span>
+                Resume Profile
+            </div>
+
+            <div class="resume-grid">
+
+                <div>
+                    <h3>Summary</h3>
+                    <p>
+                        Not available.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Skills</h3>
+                    <div class="tags">
+                        <span class='tag'>C</span> <span class='tag'>HTML</span> <span class='tag'>CSS</span> <span class='tag'>Git</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Projects</h3>
+                    <p>
+                        Not available.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Experience</h3>
+                    <p>
+                        Not available.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Education</h3>
+                    <p>
+                        Not available.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Certifications</h3>
+                    <p>
+                        Not available.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+        
+
+    <!-- VOICE -->
+
+    <section class="section">
+
+        <div class="section-title">
+            <span>🎤</span>
+            Voice & Transcript Analysis
+        </div>
+
+        <div class="two-column">
+
+            <div class="info-card">
+                Speech-to-Text Answers
+                <strong>
+                    1
+                </strong>
+            </div>
+
+            <div class="info-card">
+                Typed Answers
+                <strong>
+                    2
+                </strong>
+            </div>
+
+        </div>
+
+        <p class="muted">
+            Voice answers are stored using the
+            speech-to-text transcript. Additional
+            acoustic metrics are displayed only when
+            actually measured by the application.
+        </p>
+
+    </section>
+
+    <!-- VISUAL -->
+
+    <section class="section">
+
+        <div class="section-title">
+            <span>📷</span>
+            Visual Session Analysis
+        </div>
+
+        
+            <div class="visual-grid">
+
+                <div class="visual-card">
+                    <span>Face Visible</span>
+                    <strong>
+                        0.0%
+                    </strong>
+                </div>
+
+                <div class="visual-card">
+                    <span>Centered Framing</span>
+                    <strong>
+                        0.0%
+                    </strong>
+                </div>
+
+                <div class="visual-card">
+                    <span>Movement</span>
+                    <strong>
+                        0.0%
+                    </strong>
+                </div>
+
+            </div>
+
+            <p class="disclaimer">
+                These are webcam-derived observable signals. They are not definitive measurements of confidence, personality, honesty, or competence.
+            </p>
+            
+
+    </section>
+
+    <!-- QUESTIONS -->
+
+    
+        <section class="section">
+
+            <div class="section-title">
+                <span>📝</span>
+                Question-by-Question Analysis
+            </div>
+
+            
+            <div class="question-card">
+
+                <div class="question-header">
+
+                    <div>
+                        <span class="question-number">
+                            Question 1
+                        </span>
+
+                        <span class="answer-source">
+                            ⌨️ Typed Answer
+                        </span>
+                    </div>
+
+                    <div class="question-score">
+                        93 / 100
+                    </div>
+
+                </div>
+
+                <h3>
+                    Welcome to the interview, Aparna. Given your knowledge of CSS and your focus on UI/UX design, could you explain how you approach making a web page layout responsive across different screen sizes?
+                </h3>
+
+                <div class="answer-box">
+
+                    <div class="small-label">
+                        Candidate Answer
+                    </div>
+
+                    <p>
+                        My approach to responsive web design combines a mobile-first philosophy with modern CSS techniques to create layouts that feel intentional on any screen size. I build structural macro-layouts using fluid tools like CSS Grid and Flexbox, replacing rigid pixel values with relative units and content-driven breakpoints rather than targeting specific device dimensions. To preserve the user experience on smaller devices, I implement scalable typography via the clamp() function, ensure images remain fluid, and prioritize touch-friendly elements like expanded interactive targets and clean visual hierarchies.
+                    </p>
+
+                </div>
+
+                <div class="question-meta">
+
+                    <span>
+                        ⏱️
+                        3 min 36 sec
+                    </span>
+
+                </div>
+
+                <div class="analysis-grid">
+        
+                    <div class="mini-score">
+                        <span>
+                            Technical Correctness
+                        </span>
+
+                        <strong>
+                            95
+                        </strong>
+                    </div>
+                
+                    <div class="mini-score">
+                        <span>
+                            Relevance
+                        </span>
+
+                        <strong>
+                            100
+                        </strong>
+                    </div>
+                
+                    <div class="mini-score">
+                        <span>
+                            Depth
+                        </span>
+
+                        <strong>
+                            90
+                        </strong>
+                    </div>
+                
+                    <div class="mini-score">
+                        <span>
+                            Logical Reasoning
+                        </span>
+
+                        <strong>
+                            95
+                        </strong>
+                    </div>
+                
+                    <div class="mini-score">
+                        <span>
+                            Completeness
+                        </span>
+
+                        <strong>
+                            85
+                        </strong>
+                    </div>
+                
+                    <div class="mini-score">
+                        <span>
+                            Communication
+                        </span>
+
+                        <strong>
+                            95
+                        </strong>
+                    </div>
+                
+                </div>
+            
+                <div class="feedback strengths">
+                    <strong>Strengths</strong>
+                    <ul><li>Strong understanding of modern CSS tools and techniques including CSS Grid, Flexbox, relative units, and `clamp()`.</li><li>Articulates a clear, user-centric mobile-first methodology tailored to UI/UX considerations like touch targets and visual hierarchy.</li><li>Emphasizes content-driven breakpoints rather than rigid device-specific pixels.</li></ul>
+                </div>
+                
+                <div class="feedback improvements">
+                    <strong>Areas for Improvement</strong>
+                    <ul><li>Could briefly mention media queries explicitly alongside modern CSS functions.</li><li>Could touch upon accessibility testing or browser developer tools used in the layout verification process.</li></ul>
+                </div>
+                
+                <div class="visual-inline">
+
+                    <strong>
+                        📷 Visual Signals
+                    </strong>
+
+                    <span>
+                        Face Visible:
+                        0.0
+                        %
+                    </span>
+
+                    <span>
+                        Centered:
+                        0.0
+                        %
+                    </span>
+
+                    <span>
+                        Movement:
+                        0.0
+                        %
+                    </span>
+
+                </div>
+                
+            </div>
+            
+            <div class="question-card">
+
+                <div class="question-header">
+
+                    <div>
+                        <span class="question-number">
+                            Question 2
+                        </span>
+
+                        <span class="answer-source">
+                            🎤 Speech-to-Text
+                        </span>
+                    </div>
+
+                    <div class="question-score">
+                        0 / 100
+                    </div>
+
+                </div>
+
+                <h3>
+                    That&#x27;s a solid breakdown of responsive design strategies. Since you mentioned using both CSS Grid and Flexbox for macro-layouts, could you explain a specific UI scenario where you would choose CSS Grid over Flexbox, and how that decision impacts both the visual structure and the underlying code?
+                </h3>
+
+                <div class="answer-box">
+
+                    <div class="small-label">
+                        Candidate Answer
+                    </div>
+
+                    <p>
+                        I don&#x27;t know I don&#x27;t know
+                    </p>
+
+                </div>
+
+                <div class="question-meta">
+
+                    <span>
+                        ⏱️
+                        1 min 56 sec
+                    </span>
+
+                </div>
+
+                <div class="analysis-grid">
+        
+                    <div class="mini-score">
+                        <span>
+                            Technical Correctness
+                        </span>
+
+                        <strong>
+                            0
+                        </strong>
+                    </div>
+                
+                    <div class="mini-score">
+                        <span>
+                            Relevance
+                        </span>
+
+                        <strong>
+                            0
+                        </strong>
+                    </div>
+                
+                    <div class="mini-score">
+                        <span>
+                            Depth
+                        </span>
+
+                        <strong>
+                            0
+                        </strong>
+                    </div>
+                
+                    <div class="mini-score">
+                        <span>
+                            Logical Reasoning
+                        </span>
+
+                        <strong>
+                            0
+                        </strong>
+                    </div>
+                
+                    <div class="mini-score">
+                        <span>
+                            Completeness
+                        </span>
+
+                        <strong>
+                            0
+                        </strong>
+                    </div>
+                
+                    <div class="mini-score">
+                        <span>
+                            Communication
+                        </span>
+
+                        <strong>
+                            0
+                        </strong>
+                    </div>
+                
+                </div>
+            
+                <div class="feedback improvements">
+                    <strong>Areas for Improvement</strong>
+                    <ul><li>Attempt to answer the question by providing a scenario where a two-dimensional layout (CSS Grid) is preferred over a one-dimensional layout (Flexbox).</li><li>Explain the technical differences between CSS Grid and Flexbox regarding visual structure and code implementation.</li></ul>
+                </div>
+                
+                <div class="visual-inline">
+
+                    <strong>
+                        📷 Visual Signals
+                    </strong>
+
+                    <span>
+                        Face Visible:
+                        0.0
+                        %
+                    </span>
+
+                    <span>
+                        Centered:
+                        0.0
+                        %
+                    </span>
+
+                    <span>
+                        Movement:
+                        0.0
+                        %
+                    </span>
+
+                </div>
+                
+            </div>
+            
+            <div class="question-card">
+
+                <div class="question-header">
+
+                    <div>
+                        <span class="question-number">
+                            Question 3
+                        </span>
+
+                        <span class="answer-source">
+                            ⌨️ Typed Answer
+                        </span>
+                    </div>
+
+                    <div class="question-score">
+                        96 / 100
+                    </div>
+
+                </div>
+
+                <h3>
+                    No problem at all. Let&#x27;s pivot slightly to standard CSS layout fundamentals. Could you explain the basic difference between using `position: relative` and `position: absolute` when positioning an element on a web page?
+                </h3>
+
+                <div class="answer-box">
+
+                    <div class="small-label">
+                        Candidate Answer
+                    </div>
+
+                    <p>
+                        Position: Relative (The Polite Modifier)Stays in the flow: The element remains in its original position within the natural document layout.Self-reference: When you use offsets (top, bottom, left, right), the element shifts relative to where it would normally sit.Ghost footprint: Even if you move the element, the blank space it originally occupied remains reserved on the page, and surrounding elements will not move to fill it.Position: Absolute (The Rule Breaker)Removed from the flow: The element is completely ripped out of the natural page layout, becoming weightless.Parent-reference: It positions itself relative to its nearest parent element that has a position other than static (usually a parent set to position: relative). If no positioned parent exists, it positions itself relative to the top-left corner of the browser window.Collapsing layout: Because it leaves the document flow, surrounding elements behave as if the absolute element does not exist and will move up to fill the empty space.Summary AnalogyThink of a relative element as someone stepping one pace to the right in a queue; they move, but everyone else still leaves a gap for them. An absolute element is like someone stepping completely out of the queue to float above it; the line closes up behind them, and they map their position directly to the walls of the room.Would you like to see a code snippet demonstrating how these two properties work together to create UI components like card badges, or should we discuss position: fixed and sticky next?AI responses may include mistakes. Learn more
+                    </p>
+
+                </div>
+
+                <div class="question-meta">
+
+                    <span>
+                        ⏱️
+                        1 min 14 sec
+                    </span>
+
+                </div>
+
+                <div class="analysis-grid">
+        
+                    <div class="mini-score">
+                        <span>
+                            Technical Correctness
+                        </span>
+
+                        <strong>
+                            100
+                        </strong>
+                    </div>
+                
+                    <div class="mini-score">
+                        <span>
+                            Relevance
+                        </span>
+
+                        <strong>
+                            100
+                        </strong>
+                    </div>
+                
+                    <div class="mini-score">
+                        <span>
+                            Depth
+                        </span>
+
+                        <strong>
+                            90
+                        </strong>
+                    </div>
+                
+                    <div class="mini-score">
+                        <span>
+                            Logical Reasoning
+                        </span>
+
+                        <strong>
+                            100
+                        </strong>
+                    </div>
+                
+                    <div class="mini-score">
+                        <span>
+                            Completeness
+                        </span>
+
+                        <strong>
+                            95
+                        </strong>
+                    </div>
+                
+                    <div class="mini-score">
+                        <span>
+                            Communication
+                        </span>
+
+                        <strong>
+                            95
+                        </strong>
+                    </div>
+                
+                </div>
+            
+                <div class="feedback strengths">
+                    <strong>Strengths</strong>
+                    <ul><li>Accurately explains document flow behavior for both `relative` and `absolute` positioning.</li><li>Correctly highlights that `absolute` positions relative to the nearest non-static containing block (or initial containing block).</li><li>Uses clear, effective analogies (the queue metaphor) to explain abstract visual concepts.</li><li>Highlights the &#x27;ghost footprint&#x27; concept of relative positioning clearly.</li></ul>
+                </div>
+                
+                <div class="feedback improvements">
+                    <strong>Areas for Improvement</strong>
+                    <ul><li>Could briefly mention z-index implications or stacking contexts created by positioning properties.</li></ul>
+                </div>
+                
+                <div class="visual-inline">
+
+                    <strong>
+                        📷 Visual Signals
+                    </strong>
+
+                    <span>
+                        Face Visible:
+                        0.0
+                        %
+                    </span>
+
+                    <span>
+                        Centered:
+                        0.0
+                        %
+                    </span>
+
+                    <span>
+                        Movement:
+                        0.0
+                        %
+                    </span>
+
+                </div>
+                
+            </div>
+            
+
+        </section>
+        
+
+    <!-- FINAL ASSESSMENT -->
+
+    <section class="section">
+
+        <div class="section-title">
+            <span>🏆</span>
+            Final Assessment
+        </div>
+
+        <div class="assessment">
+
+            <strong>
+                Recommendation
+            </strong>
+
+            <p>
+                Moderate performance. Additional preparation is recommended, particularly in the weaker evaluation areas.
+            </p>
+
+        </div>
+
+        <div class="two-column">
+
+            <div class="info-card">
+
+                <h3>
+                    Strengths
+                </h3>
+
+                <ul><li>Strong understanding of modern CSS tools and techniques including CSS Grid, Flexbox, relative units, and `clamp()`.</li><li>Articulates a clear, user-centric mobile-first methodology tailored to UI/UX considerations like touch targets and visual hierarchy.</li><li>Emphasizes content-driven breakpoints rather than rigid device-specific pixels.</li><li>Accurately explains document flow behavior for both `relative` and `absolute` positioning.</li><li>Correctly highlights that `absolute` positions relative to the nearest non-static containing block (or initial containing block).</li><li>Uses clear, effective analogies (the queue metaphor) to explain abstract visual concepts.</li><li>Highlights the &#x27;ghost footprint&#x27; concept of relative positioning clearly.</li></ul>
+
+            </div>
+
+            <div class="info-card">
+
+                <h3>
+                    Areas for Improvement
+                </h3>
+
+                <ul><li>Could briefly mention media queries explicitly alongside modern CSS functions.</li><li>Could touch upon accessibility testing or browser developer tools used in the layout verification process.</li><li>Attempt to answer the question by providing a scenario where a two-dimensional layout (CSS Grid) is preferred over a one-dimensional layout (Flexbox).</li><li>Explain the technical differences between CSS Grid and Flexbox regarding visual structure and code implementation.</li><li>Could briefly mention z-index implications or stacking contexts created by positioning properties.</li></ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+
+        Generated by Advanced AI Interview Simulator
+        <br>
+
+        Report generated:
+        2026-08-31T19:09:12.776037
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
