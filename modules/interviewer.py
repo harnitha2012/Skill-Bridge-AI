@@ -15,7 +15,7 @@ from config import GEMINI_API_KEY, DEMO_MODE
 
 logger = logging.getLogger(__name__)
 
-MODEL_NAME = "gemini-3.6-flash"
+MODEL_NAME = "gemini-3.8-flash"
 GEMINI_TIMEOUT_MS = 45000
 MAX_HISTORY_ITEMS = 8
 
