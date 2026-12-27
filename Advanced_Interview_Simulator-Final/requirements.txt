@@ -263,5 +263,4 @@ google-genai
 gTTS
 opencv-python
 mediapipe
-pydantic==2.12.5 
 PyPDF2
