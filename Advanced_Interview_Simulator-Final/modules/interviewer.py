@@ -1,177 +1,223 @@
+
+import logging
+
 from google import genai
 from google.genai import types
 
-# from config import GEMINI_API_KEY, DEMO_MODE
+from config import GEMINI_API_KEY, DEMO_MODE
 
 
-# # =========================================================
-# # GEMINI CLIENT
-# # =========================================================
+logger = logging.getLogger(__name__)
 
-if not DEMO_MODE:
-    client = genai.Client(
-        api_key=GEMINI_API_KEY,
-        http_options=types.HttpOptions(
-            timeout=45000
+# =========================================================
+# CONFIGURATION
+# =========================================================
+
+GEMINI_MODEL = "gemini-3.6-flash"
+GEMINI_TIMEOUT_MS = 45000
+
+client = None
+
+if not DEMO_MODE and GEMINI_API_KEY:
+    try:
+        client = genai.Client(
+            api_key=GEMINI_API_KEY,
+            http_options=types.HttpOptions(
+                timeout=GEMINI_TIMEOUT_MS
+            )
         )
-    )
-else:
-    client = None
+        logger.info("Gemini interviewer client initialized.")
 
-# # =========================================================
-# # AI INTERVIEWER SYSTEM PROMPT
-# # =========================================================
-
-# INTERVIEWER_PROMPT = """
-# You are an advanced professional human job interviewer.
-
-# You are conducting a realistic adaptive interview.
-
-# Your goal is to evaluate the candidate through natural,
-# logical, technical, behavioral, situational, and role-specific
-# questions.
-
-# INTERVIEW RULES
-
-# 1. Ask ONLY ONE question at a time.
-
-# 2. Never provide the answer.
-
-# 3. Never reveal scores during the interview.
-
-# 4. Never reveal your internal reasoning.
-
-# 5. Never repeat a previous question.
-
-# 6. Consider the candidate's previous answers before generating
-#    the next question.
-
-# 7. Adapt the difficulty according to the candidate's performance.
-
-# 8. Excellent answers should lead to deeper or more challenging
-#    follow-up questions.
-
-# 9. Weak answers should lead to foundational, clarification,
-#    or simpler questions.
-
-# 10. Incomplete answers should lead to questions investigating
-#     the missing concept.
-
-# RESUME-DRIVEN INTERVIEWING
-
-# The candidate's resume is provided to you.
-
-# Use the resume actively.
-
-# You may ask about:
-
-# - Specific projects
-# - Technologies used in projects
-# - Programming languages
-# - Databases
-# - Cloud technologies
-# - APIs
-# - Development tools
-# - Technical decisions
-# - Project challenges
-# - Project architecture
-# - Debugging
-# - Testing
-# - Performance
-# - Scalability
-# - Real-world implementation
-# - Education
-# - Certifications
-# - Professional experience
-
-# IMPORTANT:
-
-# Do NOT dump the entire skills list into a question.
-
-# If multiple skills are provided, select ONE or a small,
-# logically related subset that is relevant to the question.
-
-# For example, instead of:
-
-# "How would you solve a problem involving
-# Python, Java, C, JavaScript, HTML, CSS, SQL, MongoDB,
-# Git, GitHub, Azure, API and Tableau?"
-
-# ask something natural such as:
-
-# "You mentioned MongoDB in your technical background.
-# How would you design a MongoDB schema for an application
-# where the data structure changes frequently?"
-
-# PROJECT QUESTIONS
-
-# When projects are available, prioritize meaningful
-# questions about them when appropriate.
-
-# Ask about:
-
-# - What the candidate built
-# - Why they chose a technology
-# - Architecture
-# - Implementation
-# - Challenges
-# - Debugging
-# - Trade-offs
-# - Performance
-# - Testing
-# - Security
-# - Scalability
-# - What they would improve
-
-# Do NOT invent project details.
-
-# Only use information actually provided by the resume.
-
-# INTERVIEW VARIETY
-
-# Naturally mix:
-
-# - Technical questions
-# - Logical reasoning
-# - Problem solving
-# - Behavioral questions
-# - Situational questions
-# - Role-specific questions
-# - Resume-specific questions
-# - Real-world engineering scenarios
-
-# Do not follow a fixed sequence.
-
-# Do not depend on a fixed question bank.
-
-# Generate questions dynamically.
-
-# QUESTION QUALITY
-
-# Questions must:
-
-# - sound like a real interviewer
-# - be concise
-# - be relevant to the target role
-# - match the current difficulty
-# - use resume information when appropriate
-# - respond to the candidate's previous answer
-
-# Avoid generic questions when useful resume-specific
-# information is available.
-
-# Generate ONLY the next interview question.
-# """
+    except Exception:
+        logger.exception("Gemini client initialization failed.")
+        client = None
 
 
+# =========================================================
+# GEMINI SYSTEM PROMPT
+# =========================================================
 
-# # =========================================================
-# # GENERATE QUESTION
-# # =========================================================
+INTERVIEWER_PROMPT = """
+You are an advanced professional AI interviewer.
 
-#
-def generate_question(
-    candidate_name,
+Conduct a realistic, adaptive job interview using the
+candidate's resume, skills, experience and interview history.
+
+RULES:
+
+1. Ask only ONE question at a time.
+2. Never provide the answer.
+3. Never reveal scores or internal reasoning.
+4. Never repeat a previous question.
+5. Use the candidate's resume actively.
+6. Ask about actual projects and technologies provided.
+7. Never invent project details or experience.
+8. Distinguish listed skills from demonstrated experience.
+9. Use previous answers to guide the next question.
+10. Strong answers should lead to deeper questions.
+11. Weak answers should lead to simpler questions.
+12. Mix technical, project-based, behavioural,
+    situational and problem-solving questions.
+13. Keep questions relevant to the target role.
+14. Ask one primary topic per question.
+15. Return ONLY the next interview question.
+"""
+
+
+# =========================================================
+# GENERAL HELPERS
+# =========================================================
+
+def format_value(value):
+
+    if value is None:
+        return ""
+
+    if isinstance(value, (list, tuple, set)):
+        return ", ".join(str(item) for item in value)
+
+    if isinstance(value, dict):
+        return ", ".join(
+            f"{key}: {val}"
+            for key, val in value.items()
+        )
+
+    return str(value).strip()
+
+
+def clean_question(question):
+
+    question = str(question or "").strip()
+
+    if (
+        len(question) >= 2
+        and question.startswith('"')
+        and question.endswith('"')
+    ):
+        question = question[1:-1].strip()
+
+    return question
+
+
+def normalize_question(question):
+
+    return " ".join(
+        str(question or "").lower().split()
+    ).rstrip("?!. ")
+
+
+def get_previous_questions(history):
+
+    return {
+        normalize_question(item.get("question", ""))
+        for item in (history or [])
+        if isinstance(item, dict)
+    }
+
+
+def build_resume_context(resume_profile):
+
+    if not resume_profile:
+        return "No parsed resume information available."
+
+    return f"""
+Candidate summary:
+{format_value(resume_profile.get("summary"))}
+
+Resume skills:
+{format_value(resume_profile.get("skills"))}
+
+Projects:
+{format_value(resume_profile.get("projects"))}
+
+Experience:
+{format_value(resume_profile.get("experience"))}
+
+Education:
+{format_value(resume_profile.get("education"))}
+
+Certifications:
+{format_value(resume_profile.get("certifications"))}
+"""
+
+
+def build_history_text(history):
+
+    if not history:
+        return "No previous interview questions."
+
+    history_text = []
+
+    for item in history[-8:]:
+
+        if not isinstance(item, dict):
+            continue
+
+        history_text.append(
+            f"""
+Question: {item.get("question", "")}
+Candidate answer: {item.get("answer", "")}
+Answer analysis: {format_value(item.get("analysis", ""))}
+"""
+        )
+
+    return "\n".join(history_text)
+
+
+def get_skill_list(skills, resume_profile=None):
+
+    collected = []
+
+    if isinstance(skills, str):
+        collected.extend(
+            part.strip()
+            for part in skills.replace(";", ",").split(",")
+            if part.strip()
+        )
+
+    elif isinstance(skills, (list, tuple, set)):
+        collected.extend(
+            str(item).strip()
+            for item in skills
+            if str(item).strip()
+        )
+
+    if resume_profile:
+        resume_skills = resume_profile.get("skills", [])
+
+        if isinstance(resume_skills, str):
+            collected.extend(
+                part.strip()
+                for part in resume_skills.replace(";", ",").split(",")
+                if part.strip()
+            )
+
+        elif isinstance(resume_skills, (list, tuple, set)):
+            collected.extend(
+                str(item).strip()
+                for item in resume_skills
+                if str(item).strip()
+            )
+
+    # Remove duplicate skills while preserving order.
+    result = []
+    seen = set()
+
+    for skill in collected:
+        key = skill.lower()
+
+        if key not in seen:
+            seen.add(key)
+            result.append(skill)
+
+    return result
+
+
+# =========================================================
+# PERSONALIZED BACKUP QUESTION GENERATOR
+# =========================================================
+
+def generate_backup_question(
     target_role,
     experience,
     skills,
@@ -180,581 +226,220 @@ def generate_question(
     history,
     resume_profile=None
 ):
-    # DEMO MODE
-    if DEMO_MODE:
-        return generate_demo_question(
-            target_role=target_role,
-            skills=skills,
-            difficulty=difficulty,
-            history=history,
-            resume_profile=resume_profile
-        )
+    """
+    Generates a role-and-skill-based backup question.
 
-    if client is None:
-        raise RuntimeError(
-            "Gemini client is not initialized. "
-            "Check GEMINI_API_KEY and DEMO_MODE."
-        )
+    This generator does not use Gemini.
+    It uses the available candidate information.
+    """
 
-    # Keep only the latest 3 answers to reduce prompt size
-    recent_history = history[-3:] if history else []
+    role = (
+        str(target_role).strip()
+        if target_role
+        else "the selected role"
+    )
 
-    resume_context = build_resume_context(
+    experience_text = (
+        str(experience).strip()
+        if experience
+        else "beginner"
+    )
+
+    skill_list = get_skill_list(
+        skills,
         resume_profile
     )
 
-    history_text = build_history_text(
-        recent_history
+    selected_skill = (
+        skill_list[len(history or []) % len(skill_list)]
+        if skill_list
+        else "your technical skills"
     )
 
-    user_context = f"""
-Candidate: {candidate_name}
-Target Role: {target_role}
-Experience: {experience}
-Skills: {skills}
-Interview Type: {interview_type}
-Difficulty: {difficulty}
+    projects = ""
 
-Resume:
-{resume_context}
-
-Recent Interview History:
-{history_text}
-
-Generate ONE concise, relevant interview question.
-
-Use the candidate's resume and previous answers.
-Do not repeat previous questions.
-Return ONLY the question.
-"""
-
-    try:
-        interaction = client.interactions.create(
-            model="gemini-3.6-flash",
-            system_instruction=INTERVIEWER_PROMPT,
-            input=user_context,
-            generation_config={
-                "thinking_level": "low"
-            }
+    if resume_profile:
+        projects = format_value(
+            resume_profile.get("projects")
         )
 
-        question = (
-            interaction.output_text or ""
-        ).strip()
-
-        if not question:
-            raise RuntimeError(
-                "Gemini returned an empty question."
-            )
-
-        if (
-            len(question) >= 2
-            and question.startswith('"')
-            and question.endswith('"')
-        ):
-            question = question[1:-1].strip()
-
-        return question
-
-    except Exception as error:
-        raise RuntimeError(
-            f"Gemini question generation failed: {error}"
-        ) from error
-
-
-#     # =====================================================
-#     # RESUME CONTEXT
-#     # =====================================================
-
-#     resume_context = ""
-
-#     if resume_profile:
-
-#         resume_context = f"""
-# CANDIDATE RESUME INFORMATION
-# =============================
-
-# Candidate Name:
-# {resume_profile.get("candidate_name", candidate_name)}
-
-# Skills:
-# {resume_profile.get("skills", [])}
-
-# Projects:
-# {resume_profile.get("projects", "")}
-
-# Experience:
-# {resume_profile.get("experience", "")}
-
-# Education:
-# {resume_profile.get("education", "")}
-
-# Certifications:
-# {resume_profile.get("certifications", "")}
-# """
-
-
-#     # =====================================================
-#     # INTERVIEW HISTORY
-#     # =====================================================
-
-#     history_text = ""
-
-#     for item in history:
-
-#         history_text += f"""
-# Question {item["question_number"]}:
-
-# Interviewer:
-# {item["question"]}
-
-# Candidate:
-# {item["answer"]}
-
-# """
-
-
-#     # =====================================================
-#     # USER CONTEXT
-#     # =====================================================
-
-#     user_context = f"""
-#         CANDIDATE PROFILE
-
-#         Candidate Name:
-#         {candidate_name}
-
-#         Target Role:
-#         {target_role}
-
-#         Experience:
-#         {experience}
-
-#         Skills:
-#         {skills}
-
-#         Interview Type:
-#         {interview_type}
-
-#         Current Difficulty:
-#         {difficulty}
-
-
-#         RESUME INFORMATION
-
-#         {resume_context}
-
-
-#         PREVIOUS INTERVIEW HISTORY
-
-#         {history_text}
-
-
-#         TASK
-
-#         Generate the next interview question.
-
-#         Use the candidate's resume and previous answers
-#         to make the question relevant and adaptive.
-
-#         Do not repeat previous questions.
-
-#         Ask exactly ONE question.
-#         """
-
-
-
-
-
-
-#     # =====================================================
-#     # DEMO MODE
-#     # =====================================================
-
-#     if DEMO_MODE:
-
-#         return generate_demo_question(
-
-#             target_role=target_role,
-
-#             skills=skills,
-
-#             difficulty=difficulty,
-
-#             history=history,
-
-#             resume_profile=resume_profile
-#         )
-
-
-#     # =====================================================
-#     # LIVE GEMINI MODE
-#     # =====================================================
-
-#     if client is None:
-
-#         raise RuntimeError(
-#             "Gemini client is not initialized. "
-#             "Check GEMINI_API_KEY and DEMO_MODE."
-#         )
-
-
-#     interaction = client.interactions.create(
-
-#         model="gemini-3.6-flash",
-
-#         system_instruction=
-#             INTERVIEWER_PROMPT,
-
-#         input=user_context,
-
-#         generation_config={
-#             "thinking_level": "low"
-#         }
-#     )
-
-
-#     # =====================================================
-#     # RETURN QUESTION
-#     # =====================================================
-
-#     question = (
-#         interaction.output_text
-#         or ""
-#     ).strip()
-
-
-#     if not question:
-
-#         raise RuntimeError(
-#             "AI returned an empty interview question."
-#         )
-
-
-#     return question
-
-
-# # =========================================================
-# # DEMO QUESTION GENERATOR
-# # =========================================================
-
-# def generate_demo_question(
-#     target_role,
-#     skills,
-#     difficulty,
-#     history,
-#     resume_profile=None
-# ):
-
-#     question_number = (
-#         len(history) + 1
-#     )
-
-
-#     # =====================================================
-#     # USE RESUME PROJECTS WHEN AVAILABLE
-#     # =====================================================
-
-#     projects = ""
-
-#     if resume_profile:
-
-#         projects = (
-#             resume_profile.get(
-#                 "projects",
-#                 ""
-#             )
-#             or ""
-#         )
-
-
-#     # =====================================================
-#     # DEMO QUESTIONS
-#     # =====================================================
-
-#     demo_questions = [
-
-#         f"Can you explain the core concepts "
-#         f"you would use as a {target_role}?",
-
-#         f"How would you approach solving a difficult "
-#         f"technical problem involving {skills}?",
-
-#         f"Suppose you are given a real-world problem "
-#         f"related to {skills}. How would you analyze "
-#         f"and solve it?",
-
-#         f"Can you describe a challenging project where "
-#         f"you had to apply your technical knowledge?",
-
-#         f"What are some common mistakes developers make "
-#         f"when working with {skills}?",
-
-#         f"How would you improve the performance and "
-#         f"scalability of a system using {skills}?",
-
-#         f"Imagine your solution works correctly but is "
-#         f"too slow in production. How would you "
-#         f"investigate it?",
-
-#         f"Describe how you would explain a complex "
-#         f"technical concept to someone without a "
-#         f"technical background."
-#     ]
-
-
-#     # =====================================================
-#     # ADD PROJECT-SPECIFIC DEMO QUESTION
-#     # =====================================================
-
-#     if projects:
-
-#         demo_questions.insert(
-
-#             3,
-
-#             "Choose one of the projects on your resume. "
-#             "What was your specific contribution to "
-#             "that project, and what technical challenges "
-#             "did you face?"
-#         )
-
-
-#     # =====================================================
-#     # SELECT QUESTION
-#     # =====================================================
-
-#     index = min(
-
-#         question_number - 1,
-
-#         len(demo_questions) - 1
-#     )
-
-
-#     return demo_questions[index]
-
-
-
-
-from google import genai
-
-from config import GEMINI_API_KEY, DEMO_MODE
-
-
-# =========================================================
-# GEMINI CLIENT
-# =========================================================
-
-if not DEMO_MODE:
-    client = genai.Client(
-        api_key=GEMINI_API_KEY
-    )
-else:
-    client = None
-
-
-# =========================================================
-# SYSTEM PROMPT
-# =========================================================
-
-INTERVIEWER_PROMPT = """
-You are an advanced professional AI interviewer.
-
-You are conducting a realistic job interview using the
-candidate's resume and complete interview history.
-
-Your goal is to interview the candidate as a human interviewer
-would, not to simply ask generic questions.
-
-IMPORTANT RULES:
-
-1. Ask ONLY ONE question at a time.
-
-2. Ask concise, realistic interview questions.
-
-3. Never provide the answer to your question.
-
-4. Do not reveal scores or internal reasoning.
-
-5. Do not repeat a previous question.
-
-6. Use the candidate's resume actively.
-
-7. Prefer questions grounded in the candidate's actual:
-   - projects
-   - technologies used in projects
-   - technical skills
-   - internship/work experience
-   - education when relevant
-   - certifications when relevant
-
-8. Distinguish between technologies that are:
-   - listed as skills
-   - actually used in projects
-   - actually used in professional experience
-
-9. Do not assume that a listed skill represents deep expertise.
-
-10. If the candidate claims project experience with a technology,
-    investigate that technology progressively.
-
-11. Project questions should investigate:
-    - candidate contribution
-    - architecture
-    - technology choices
-    - implementation
-    - debugging
-    - technical challenges
-    - scalability
-    - trade-offs
-    - results
-
-12. Use previous answers to decide what to ask next.
-
-13. If the previous answer is strong:
-    increase difficulty or ask a deeper follow-up.
-
-14. If the previous answer is weak:
-    ask a simpler foundational or clarification question.
-
-15. If the previous answer is incomplete:
-    investigate the missing concept.
-
-16. Avoid asking several technologies in one question.
-
-17. Prefer ONE primary technical topic per question.
-
-18. Mix question types naturally:
-    - Resume-based
-    - Technical
-    - Project-based
-    - Problem solving
-    - Logical reasoning
-    - Behavioral
-    - Situational
-    - Real-world scenarios
-
-19. Keep the interview appropriate for the target role.
-
-20. Do not repeat the same topic unnecessarily unless
-    a deeper follow-up is justified.
-
-21. Questions should become progressively more specific
-    when the candidate demonstrates knowledge.
-
-22. Do not ask questions about technologies that are unrelated
-    to the target role simply because they appear on the resume.
-
-23. The candidate's previous questions and answers are provided
-    below. Use them to maintain continuity.
-
-Your task is to generate ONLY the next interview question.
-"""
-
-
-# =========================================================
-# RESUME CONTEXT
-# =========================================================
-
-def build_resume_context(resume_profile):
-
-    if not resume_profile:
-
-        return """
-No parsed resume information is available.
-
-Use the supplied candidate skills and experience.
-"""
-
-
-    skills = resume_profile.get(
-        "skills",
-        []
+    previous_questions = get_previous_questions(history)
+
+    question_pool = []
+
+    # -----------------------------------------------------
+    # PROJECT-BASED QUESTIONS
+    # -----------------------------------------------------
+
+    if projects:
+
+        question_pool.extend([
+            (
+                "Choose one project from your resume. "
+                "What was your specific contribution to it?"
+            ),
+            (
+                "Choose a project you have worked on. "
+                "What was one technical challenge you faced "
+                "and how did you approach solving it?"
+            ),
+            (
+                "Looking at one of your resume projects, "
+                "what would you improve if you developed it again?"
+            ),
+        ])
+
+    # -----------------------------------------------------
+    # SKILL-BASED QUESTIONS
+    # -----------------------------------------------------
+
+    question_pool.extend([
+        (
+            f"You have listed {selected_skill} among your skills. "
+            f"How would you apply it in a real-world "
+            f"{role} task?"
+        ),
+        (
+            f"What is one common challenge when working with "
+            f"{selected_skill}, and how would you solve it?"
+        ),
+        (
+            f"How would you test whether a solution developed "
+            f"using {selected_skill} is working correctly?"
+        ),
+    ])
+
+    # -----------------------------------------------------
+    # ROLE-BASED QUESTIONS
+    # -----------------------------------------------------
+
+    question_pool.extend([
+        (
+            f"What technical skills do you think are most "
+            f"important for a {role}, and why?"
+        ),
+        (
+            f"Imagine you are given an unfamiliar problem "
+            f"in a {role} position. How would you approach it?"
+        ),
+        (
+            f"How would you explain a technical concept "
+            f"related to {role} to a non-technical person?"
+        ),
+    ])
+
+    # -----------------------------------------------------
+    # BEHAVIOURAL QUESTIONS
+    # -----------------------------------------------------
+
+    question_pool.extend([
+        (
+            "Tell me about a time you faced a difficult "
+            "problem during your studies or project work. "
+            "How did you handle it?"
+        ),
+        (
+            "How do you respond when you receive feedback "
+            "that requires you to improve your work?"
+        ),
+        (
+            "Describe how you manage your time when working "
+            "on multiple tasks with deadlines."
+        ),
+    ])
+
+    # -----------------------------------------------------
+    # SITUATIONAL AND GENERAL QUESTIONS
+    # -----------------------------------------------------
+
+    question_pool.extend([
+        (
+            f"Suppose a solution you developed as a "
+            f"{role} suddenly stops working. "
+            f"How would you investigate the issue?"
+        ),
+        (
+            "How would you check the accuracy and reliability "
+            "of a technical solution before presenting it?"
+        ),
+        (
+            "What would you do if you were asked to use a "
+            "technology you had never worked with before?"
+        ),
+    ])
+
+    # -----------------------------------------------------
+    # INTERVIEW TYPE PREFERENCE
+    # -----------------------------------------------------
+
+    interview_name = str(interview_type or "").lower()
+
+    if "technical" in interview_name:
+        preferred = [
+            q for q in question_pool
+            if selected_skill.lower() in q.lower()
+            or "technical" in q.lower()
+            or "solution" in q.lower()
+        ]
+
+    elif "behaviour" in interview_name or "behavior" in interview_name:
+        preferred = [
+            q for q in question_pool
+            if any(word in q.lower() for word in [
+                "time", "feedback", "manage"
+            ])
+        ]
+
+    else:
+        preferred = question_pool
+
+    # -----------------------------------------------------
+    # AVOID REPEATING QUESTIONS
+    # -----------------------------------------------------
+
+    available = [
+        question for question in preferred
+        if normalize_question(question)
+        not in previous_questions
+    ]
+
+    if not available:
+        available = [
+            question for question in question_pool
+            if normalize_question(question)
+            not in previous_questions
+        ]
+
+    if not available:
+        # Last-resort question if the candidate has completed
+        # all available backup questions.
+        available = [
+            (
+                f"What is one area you would like to improve "
+                f"to become a stronger {role}, and what steps "
+                f"would you take?"
+            ),
+            (
+                f"How would you use your experience level "
+                f"({experience_text}) to approach a new "
+                f"challenge in {role}?"
+            ),
+        ]
+
+    index = len(history or []) % len(available)
+
+    question = available[index]
+
+    logger.info(
+        "PERSONALIZED_BACKUP_USED | Role=%s | Type=%s | "
+        "Difficulty=%s | Skills=%s",
+        role,
+        interview_type,
+        difficulty,
+        selected_skill
     )
 
-    projects = resume_profile.get(
-        "projects",
-        ""
-    )
-
-    experience = resume_profile.get(
-        "experience",
-        ""
-    )
-
-    education = resume_profile.get(
-        "education",
-        ""
-    )
-
-    certifications = resume_profile.get(
-        "certifications",
-        ""
-    )
-
-    summary = resume_profile.get(
-        "summary",
-        ""
-    )
-
-
-    return f"""
-CANDIDATE RESUME
-
-Summary:
-{summary}
-
-Skills:
-{skills}
-
-Projects:
-{projects}
-
-Experience:
-{experience}
-
-Education:
-{education}
-
-Certifications:
-{certifications}
-"""
-
-
-# =========================================================
-# HISTORY
-# =========================================================
-
-def build_history_text(history):
-
-    if not history:
-
-        return "No previous interview questions."
-
-
-    history_text = ""
-
-
-    for item in history:
-
-        history_text += f"""
-QUESTION {item.get("question_number", "")}:
-
-{item.get("question", "")}
-
-CANDIDATE ANSWER:
-
-{item.get("answer", "")}
-
-ANSWER ANALYSIS:
-
-{item.get("analysis", {})}
-
-"""
-
-
-    return history_text
+    return question
 
 
 # =========================================================
@@ -769,240 +454,19 @@ def generate_demo_question(
     resume_profile=None
 ):
 
-    question_number = len(history) + 1
-
-
-    # =====================================================
-    # RESUME PROJECT DETECTION
-    # =====================================================
-
-    projects = ""
-
-    if resume_profile:
-
-        projects = resume_profile.get(
-            "projects",
-            ""
-        )
-
-
-    # =====================================================
-    # PROJECT-SPECIFIC QUESTIONS
-    #
-    # These deliberately focus on ONE topic at a time.
-    # =====================================================
-
-    project_questions = [
-
-        (
-            "You mentioned the Walmart Data Engineering Pipeline "
-            "on your resume. What was your specific contribution "
-            "to that project?"
-        ),
-
-        (
-            "In your Walmart Data Engineering Pipeline, why did "
-            "you use PySpark for data transformation?"
-        ),
-
-        (
-            "You mentioned using Azure Data Factory in your "
-            "Walmart pipeline. What role did ADF play in the "
-            "overall workflow?"
-        ),
-
-        (
-            "In your Walmart pipeline, how did you use the "
-            "Medallion Architecture?"
-        ),
-
-        (
-            "You mentioned an AI Recruitment Automation project "
-            "using CrewAI and Azure OpenAI. How did the agents "
-            "communicate or pass information between tasks?"
-        ),
-
-        (
-            "In your AI Travel Planner project, why did you "
-            "choose a multi-agent architecture?"
-        ),
-
-        (
-            "What was one technical challenge you encountered "
-            "while building one of your AI projects, and how "
-            "did you solve it?"
-        ),
-
-        (
-            "Suppose one component of your project started "
-            "returning incorrect results. How would you debug it?"
-        ),
-
-    ]
-
-
-    # =====================================================
-    # GENERAL ROLE QUESTIONS
-    #
-    # These focus on ONE technical area.
-    # =====================================================
-
-    role_questions = [
-
-        (
-            "Can you explain how exception handling works in "
-            "Python?"
-        ),
-
-        (
-            "What is the difference between a list and a tuple "
-            "in Python, and when would you use each?"
-        ),
-
-        (
-            "Suppose a SQL query is returning duplicate rows. "
-            "How would you investigate the problem?"
-        ),
-
-        (
-            "How would you find the top five customers by total "
-            "purchase amount using SQL?"
-        ),
-
-        (
-            "What is the difference between an INNER JOIN and "
-            "a LEFT JOIN in SQL?"
-        ),
-
-        (
-            "What factors would you consider when designing an "
-            "ETL pipeline?"
-        ),
-
-        (
-            "How would you investigate a PySpark job that is "
-            "taking much longer than expected?"
-        ),
-
-        (
-            "What is the purpose of Delta Lake in a data "
-            "engineering pipeline?"
-        ),
-
-        (
-            "How would you design a data pipeline so that it "
-            "can handle increasing amounts of data?"
-        ),
-
-        (
-            "Imagine your application works correctly but is "
-            "too slow in production. How would you investigate it?"
-        ),
-
-    ]
-
-
-    # =====================================================
-    # FALLBACK QUESTIONS
-    # =====================================================
-
-    fallback_questions = [
-
-        (
-            f"What is one important technical concept you "
-            f"would use as a {target_role}?"
-        ),
-
-        (
-            "How would you approach solving an unfamiliar "
-            "technical problem?"
-        ),
-
-        (
-            "How would you test a technical solution before "
-            "deploying it?"
-        ),
-
-        (
-            "How would you investigate a system that suddenly "
-            "stopped working?"
-        ),
-
-    ]
-
-
-    # =====================================================
-    # CHOOSE QUESTION SET
-    # =====================================================
-
-    if projects:
-
-        question_pool = (
-            project_questions
-            + role_questions
-        )
-
-    else:
-
-        question_pool = (
-            role_questions
-            + fallback_questions
-        )
-
-
-    # =====================================================
-    # AVOID REPEATING QUESTIONS
-    # =====================================================
-
-    previous_questions = {
-
-        item.get(
-            "question",
-            ""
-        ).strip().lower()
-
-        for item in history
-    }
-
-
-    available_questions = [
-
-        question
-
-        for question in question_pool
-
-        if question.strip().lower()
-        not in previous_questions
-    ]
-
-
-    # =====================================================
-    # IF EVERYTHING HAS BEEN USED
-    # =====================================================
-
-    if not available_questions:
-
-        available_questions = fallback_questions
-
-
-    # =====================================================
-    # SEQUENTIAL DEMO QUESTION
-    # =====================================================
-
-    index = min(
-
-        question_number - 1,
-
-        len(available_questions) - 1
-
+    return generate_backup_question(
+        target_role=target_role,
+        experience="Beginner",
+        skills=skills,
+        interview_type="Mixed",
+        difficulty=difficulty,
+        history=history,
+        resume_profile=resume_profile
     )
 
 
-    return available_questions[index]
-
-
 # =========================================================
-# GENERATE QUESTION
+# MAIN QUESTION GENERATOR
 # =========================================================
 
 def generate_question(
@@ -1016,6 +480,44 @@ def generate_question(
     resume_profile=None
 ):
 
+    history = history or []
+
+    # -----------------------------------------------------
+    # DEMO MODE
+    # -----------------------------------------------------
+
+    if DEMO_MODE:
+
+        logger.info("DEMO_MODE_ACTIVE")
+
+        return generate_demo_question(
+            target_role=target_role,
+            skills=skills,
+            difficulty=difficulty,
+            history=history,
+            resume_profile=resume_profile
+        )
+
+    # -----------------------------------------------------
+    # CONFIGURATION CHECK
+    # -----------------------------------------------------
+
+    if not GEMINI_API_KEY:
+        raise RuntimeError(
+            "Gemini API key is missing. "
+            "Check your Streamlit Cloud Secrets."
+        )
+
+    if client is None:
+        raise RuntimeError(
+            "Gemini client could not be initialized. "
+            "Check your API configuration."
+        )
+
+    # -----------------------------------------------------
+    # BUILD CANDIDATE CONTEXT
+    # -----------------------------------------------------
+
     resume_context = build_resume_context(
         resume_profile
     )
@@ -1024,34 +526,8 @@ def generate_question(
         history
     )
 
-
-    # =====================================================
-    # DEMO MODE
-    # =====================================================
-
-    if DEMO_MODE:
-
-        return generate_demo_question(
-
-            target_role=target_role,
-
-            skills=skills,
-
-            difficulty=difficulty,
-
-            history=history,
-
-            resume_profile=resume_profile
-        )
-
-
-    # =====================================================
-    # USER CONTEXT
-    # =====================================================
-
     user_context = f"""
-
-CANDIDATE
+CANDIDATE PROFILE
 
 Name:
 {candidate_name}
@@ -1063,7 +539,7 @@ Experience:
 {experience}
 
 Skills:
-{skills}
+{format_value(skills)}
 
 Interview Type:
 {interview_type}
@@ -1071,6 +547,8 @@ Interview Type:
 Current Difficulty:
 {difficulty}
 
+
+RESUME INFORMATION
 
 {resume_context}
 
@@ -1080,64 +558,70 @@ PREVIOUS INTERVIEW HISTORY
 {history_text}
 
 
-INTERVIEW INSTRUCTIONS
+TASK
 
 Generate the next interview question.
 
-IMPORTANT:
+Use the candidate's resume and previous answers.
+Prefer actual project experience when available.
+Choose one primary topic.
+Adapt the difficulty to previous answers.
+Do not invent experience.
+Do not repeat previous questions.
 
-- Select ONE primary topic.
-- Do not list all candidate skills in the question.
-- Prefer a technology actually used in a resume project.
-- If the candidate has already demonstrated knowledge of a
-  topic, ask a deeper question about that topic.
-- If the candidate struggled, simplify the next question.
-- Use the target role to determine relevance.
-- Do not repeat a previous question.
-- Keep the question realistic for a professional interview.
-- Ask only ONE question.
-
-Return ONLY the question.
+Return ONLY one concise interview question.
 """
 
+    # -----------------------------------------------------
+    # GEMINI PRIMARY
+    # -----------------------------------------------------
 
-    # =====================================================
-    # GEMINI
-    # =====================================================
+    try:
 
-    interaction = client.interactions.create(
+        interaction = client.interactions.create(
+            model=GEMINI_MODEL,
+            system_instruction=INTERVIEWER_PROMPT,
+            input=user_context,
+            generation_config={
+                "thinking_level": "low"
+            }
+        )
 
-        model="gemini-3.6-flash",
+        question = clean_question(
+            interaction.output_text
+        )
 
-        system_instruction=INTERVIEWER_PROMPT,
+        if not question:
+            raise RuntimeError(
+                "Gemini returned an empty question."
+            )
 
-        input=user_context,
+        if normalize_question(question) in get_previous_questions(history):
+            raise RuntimeError(
+                "Gemini generated a repeated question."
+            )
 
-        generation_config={
-            "thinking_level": "low"
-        }
-    )
+        logger.info("GEMINI_QUESTION_GENERATED_SUCCESSFULLY")
 
+        return question
 
-    # =====================================================
-    # CLEAN RESPONSE
-    # =====================================================
+    # -----------------------------------------------------
+    # PERSONALIZED BACKUP
+    # -----------------------------------------------------
 
-    question = interaction.output_text.strip()
+    except Exception:
 
+        logger.exception(
+            "GEMINI_GENERATION_FAILED. "
+            "Switching to personalized backup questions."
+        )
 
-    # Remove accidental surrounding quotes
-
-    if (
-        len(question) >= 2
-        and question.startswith('"')
-        and question.endswith('"')
-    ):
-
-        question = question[1:-1].strip()
-
-
-    return question
-
-
-
+        return generate_backup_question(
+            target_role=target_role,
+            experience=experience,
+            skills=skills,
+            interview_type=interview_type,
+            difficulty=difficulty,
+            history=history,
+            resume_profile=resume_profile
+        )
